@@ -242,34 +242,34 @@ function AccountContent() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="border-b oz-border pb-6 mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#C6A15B] font-semibold mb-1">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="border-b oz-border pb-5 sm:pb-6 mb-6 sm:mb-8 flex flex-wrap items-end justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#C6A15B] font-semibold mb-1">
             Private Client Portal
           </p>
-          <h1 className="font-serif text-4xl oz-text">Welcome, {user.name}</h1>
-          <p className="text-xs oz-muted mt-1">{user.email}</p>
+          <h1 className="font-serif text-3xl sm:text-4xl oz-text truncate">Welcome, {user.name}</h1>
+          <p className="text-xs oz-muted mt-1 truncate">{user.email}</p>
         </div>
-        <span className="px-3.5 py-1.5 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-[10.5px] uppercase tracking-[0.2em] font-semibold">
+        <span className="px-3.5 py-1.5 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-[10.5px] uppercase tracking-[0.2em] font-semibold shrink-0">
           Role: {user.role}
         </span>
       </div>
 
-      {/* Tab Bar */}
-      <div className="flex flex-wrap gap-2 mb-8 border-b oz-border pb-4">
+      {/* Tab Bar (horizontal swipeable row on mobile, wrapping on tablet/desktop) */}
+      <div className="flex overflow-x-auto sm:flex-wrap gap-2 mb-6 sm:mb-8 border-b oz-border pb-3.5 sm:pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
         {tabs.map(t => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold border transition-colors ${
+            className={`inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] font-semibold border transition-colors whitespace-nowrap shrink-0 ${
               tab === t.id
                 ? 'bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] border-[#111111] dark:border-[#C6A15B]'
                 : 'oz-card oz-text oz-border hover:border-[#C6A15B]'
             }`}
           >
-            <t.icon className="w-3.5 h-3.5" />
+            <t.icon className="w-3.5 h-3.5 shrink-0" />
             {t.label}
           </button>
         ))}
@@ -388,19 +388,19 @@ function AccountContent() {
 
                 {order.status !== 'Cancelled' && (
                   <div className="mt-5 pt-4 border-t oz-border">
-                    <div className="grid grid-cols-5 gap-1.5">
+                    <div className="grid grid-cols-5 gap-1 sm:gap-1.5">
                       {ORDER_STEPS.map((step, idx) => {
                         const currentIdx = ORDER_STEPS.indexOf(order.status as (typeof ORDER_STEPS)[number]);
                         const reached = idx <= currentIdx;
                         return (
-                          <div key={step} className="flex flex-col gap-1.5">
+                          <div key={step} className="flex flex-col gap-1.5 min-w-0">
                             <div
                               className={`h-1 w-full transition-colors ${
                                 reached ? 'bg-[#C6A15B]' : 'bg-[var(--oz-border)]'
                               }`}
                             />
                             <span
-                              className={`text-[9.5px] uppercase tracking-[0.12em] truncate ${
+                              className={`text-[8px] sm:text-[9.5px] uppercase tracking-normal sm:tracking-[0.12em] truncate ${
                                 reached ? 'oz-text font-semibold' : 'oz-muted opacity-60'
                               }`}
                             >
@@ -422,14 +422,14 @@ function AccountContent() {
       {tab === 'wishlist' && (
         <div>
           {wishlist.length === 0 ? (
-            <div className="oz-card border oz-border p-14 text-center">
+            <div className="oz-card border oz-border p-10 sm:p-14 text-center">
               <p className="font-serif text-2xl oz-text mb-2">Your Wishlist is Empty</p>
               <Link href="/jewellery" className="text-xs uppercase tracking-[0.2em] text-[#C6A15B] underline">
                 Discover Fine Jewellery
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {wishlist.map(p => (
                 <JewelleryCard key={p._id} product={p} />
               ))}
@@ -440,78 +440,78 @@ function AccountContent() {
 
       {/* ADDRESSES TAB */}
       {tab === 'addresses' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           <div className="lg:col-span-6 space-y-4">
             {(user.addresses || []).map((a: Address) => (
-              <div key={a._id} className="oz-card border oz-border p-5 flex justify-between gap-4">
-                <div className="text-xs space-y-1">
+              <div key={a._id} className="oz-card border oz-border p-4 sm:p-5 flex justify-between gap-4">
+                <div className="text-xs space-y-1 min-w-0">
                   <span className="px-2 py-0.5 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-[10px] uppercase tracking-widest font-semibold">
                     {a.label}
                   </span>
                   <p className="font-semibold oz-text pt-1">{a.fullName}</p>
-                  <p className="oz-muted">
+                  <p className="oz-muted break-words">
                     {a.line1}, {a.city}, {a.state} – {a.pincode}
                   </p>
                   <p className="oz-muted">Mobile: {a.phone}</p>
                 </div>
-                <button type="button" onClick={() => deleteAddress(a._id)} className="text-rose-600 dark:text-rose-400 self-start">
+                <button type="button" onClick={() => deleteAddress(a._id)} className="text-rose-600 dark:text-rose-400 self-start shrink-0">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
             ))}
           </div>
 
-          <form onSubmit={addAddress} className="lg:col-span-6 oz-card border oz-border p-6 space-y-4">
+          <form onSubmit={addAddress} className="lg:col-span-6 oz-card border oz-border p-5 sm:p-6 space-y-4">
             <h3 className="font-serif text-2xl oz-text">Add New Delivery Address</h3>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
                 required
                 placeholder="Label (Home / Vault)"
                 value={addrForm.label}
                 onChange={e => setAddrForm({ ...addrForm, label: e.target.value })}
-                className="px-3 py-2.5 oz-input border text-xs"
+                className="px-3 py-2.5 oz-input border text-sm sm:text-xs"
               />
               <input
                 required
                 placeholder="Recipient Name"
                 value={addrForm.fullName}
                 onChange={e => setAddrForm({ ...addrForm, fullName: e.target.value })}
-                className="px-3 py-2.5 oz-input border text-xs"
+                className="px-3 py-2.5 oz-input border text-sm sm:text-xs"
               />
               <input
                 required
                 placeholder="10-Digit Mobile"
                 value={addrForm.phone}
                 onChange={e => setAddrForm({ ...addrForm, phone: e.target.value })}
-                className="px-3 py-2.5 oz-input border text-xs"
+                className="px-3 py-2.5 oz-input border text-sm sm:text-xs"
               />
               <input
                 required
                 placeholder="6-Digit Pincode"
                 value={addrForm.pincode}
                 onChange={e => setAddrForm({ ...addrForm, pincode: e.target.value })}
-                className="px-3 py-2.5 oz-input border text-xs"
+                className="px-3 py-2.5 oz-input border text-sm sm:text-xs"
               />
               <input
                 required
                 placeholder="Street Address"
                 value={addrForm.line1}
                 onChange={e => setAddrForm({ ...addrForm, line1: e.target.value })}
-                className="col-span-2 px-3 py-2.5 oz-input border text-xs"
+                className="sm:col-span-2 px-3 py-2.5 oz-input border text-sm sm:text-xs"
               />
               <input
                 required
                 placeholder="City"
                 value={addrForm.city}
                 onChange={e => setAddrForm({ ...addrForm, city: e.target.value })}
-                className="px-3 py-2.5 oz-input border text-xs"
+                className="px-3 py-2.5 oz-input border text-sm sm:text-xs"
               />
               <input
                 required
                 placeholder="State"
                 value={addrForm.state}
                 onChange={e => setAddrForm({ ...addrForm, state: e.target.value })}
-                className="px-3 py-2.5 oz-input border text-xs"
+                className="px-3 py-2.5 oz-input border text-sm sm:text-xs"
               />
             </div>
             <button type="submit" className="px-6 py-3 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-xs uppercase tracking-[0.2em] font-semibold">

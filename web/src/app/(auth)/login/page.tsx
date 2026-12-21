@@ -113,16 +113,16 @@ function LoginFormContent() {
         </div>
 
         {/* Right Form */}
-        <div className="lg:col-span-6 flex items-center justify-center p-6 sm:p-12">
+        <div className="lg:col-span-6 flex items-center justify-center px-4 py-16 sm:p-12">
           <div className="w-full max-w-md">
-            <div className="lg:hidden mb-8">
+            <div className="lg:hidden mb-7">
               <BrandLogo variant="auto" />
             </div>
 
-            <p className="text-[11px] uppercase tracking-[0.3em] text-[#C6A15B] font-semibold mb-2">
+            <p className="text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.3em] text-[#C6A15B] font-semibold mb-2">
               Client &amp; Partner Access
             </p>
-            <h1 className="font-serif text-4xl oz-text font-normal mb-2">Sign In to Orynza</h1>
+            <h1 className="font-serif text-3xl sm:text-4xl oz-text font-normal mb-2">Sign In to Orynza</h1>
             <p className="text-xs oz-muted mb-6">
               Access your buyer vault, jewellery house atelier, or administrative console.
             </p>

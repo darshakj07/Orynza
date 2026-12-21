@@ -115,8 +115,8 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
     <header className="sticky top-0 z-40 w-full">
       {/* Luxury Announcement Bar */}
       <div className="bg-[#F3EBDD] dark:bg-[#111111] text-[#24211D] dark:text-[#E8D8B5] border-b oz-border">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center md:justify-between gap-4">
-          <p className="text-[10px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.2em] uppercase text-center md:text-left truncate">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-center md:justify-between gap-3">
+          <p className="text-[9.5px] sm:text-[11px] leading-snug tracking-[0.1em] sm:tracking-[0.18em] uppercase text-center md:text-left">
             {bannerText}
           </p>
           {!user && (
@@ -133,17 +133,17 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
       {/* Main Nav Bar */}
       <div
         className={`oz-topbar backdrop-blur-md border-b transition-all duration-300 ${
-          scrolled ? 'shadow-md py-2.5' : 'py-3.5'
+          scrolled ? 'shadow-md py-2 sm:py-2.5' : 'py-2.5 sm:py-3.5'
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 xl:gap-6">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3 xl:gap-6">
           {/* Left: Mobile Trigger + Brand */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 -ml-1.5 oz-text hover:text-[#C6A15B] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 -ml-1 oz-text hover:text-[#C6A15B] transition-colors shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -177,25 +177,25 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
             })}
           </nav>
 
-          {/* Right: Consistent h-9 Utility Icons + Auth Actions */}
-          <div className="flex items-center gap-1 sm:gap-1.5 xl:gap-2 shrink-0">
+          {/* Right: Consistent Utility Icons + Auth Actions (cleanly fits 320px+ phones) */}
+          <div className="flex items-center gap-0.5 sm:gap-1.5 xl:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(v => !v)}
               aria-label="Search jewellery"
               title="Search"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-sm oz-text hover:text-[#C6A15B] transition-colors shrink-0"
+              className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-sm oz-text hover:text-[#C6A15B] transition-colors shrink-0"
             >
-              <Search className="w-[18px] h-[18px]" />
+              <Search className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
             </button>
 
-            <ThemeToggleButton />
+            <ThemeToggleButton className="hidden sm:inline-flex" />
 
             <Link
               href={user ? '/account?tab=wishlist' : '/login'}
               aria-label="Wishlist"
               title="Wishlist"
-              className="relative inline-flex items-center justify-center w-9 h-9 rounded-sm oz-text hover:text-[#C6A15B] transition-colors shrink-0"
+              className="hidden sm:inline-flex relative items-center justify-center w-9 h-9 rounded-sm oz-text hover:text-[#C6A15B] transition-colors shrink-0"
             >
               <Heart className="w-[18px] h-[18px]" />
               {user && user.wishlist.length > 0 && (
@@ -209,11 +209,11 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
               href="/cart"
               aria-label="Shopping Bag"
               title="Shopping Bag"
-              className="relative inline-flex items-center justify-center w-9 h-9 rounded-sm oz-text hover:text-[#C6A15B] transition-colors shrink-0"
+              className="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-sm oz-text hover:text-[#C6A15B] transition-colors shrink-0"
             >
-              <ShoppingBag className="w-[18px] h-[18px]" />
+              <ShoppingBag className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
               {cartCount > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#C6A15B] text-[#111111] text-[9px] font-bold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 w-4 h-4 rounded-full bg-[#C6A15B] text-[#111111] text-[9px] font-bold flex items-center justify-center leading-none">
                   {cartCount}
                 </span>
               )}
@@ -234,7 +234,7 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
                 <button
                   type="button"
                   onClick={() => setMenuOpen(v => !v)}
-                  className="inline-flex items-center gap-2 h-9 pl-1.5 pr-2.5 sm:pr-3 border oz-card hover:border-[#C6A15B] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 h-8 sm:h-9 px-1.5 sm:pl-1.5 sm:pr-3 border oz-card hover:border-[#C6A15B] transition-colors whitespace-nowrap"
                 >
                   <span className="w-6 h-6 rounded-full bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-[11px] font-serif font-semibold flex items-center justify-center shrink-0">
                     {user.name.charAt(0).toUpperCase()}
@@ -251,7 +251,7 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
                       transition={{ duration: 0.18 }}
-                      className="absolute right-0 mt-2 w-60 oz-card border shadow-2xl py-2 z-50"
+                      className="absolute right-0 mt-2 w-60 max-w-[calc(100vw-1.5rem)] oz-card border shadow-2xl py-2 z-50"
                     >
                       <div className="px-4 py-3 border-b oz-border">
                         <p className="text-xs font-semibold oz-text truncate">{user.name}</p>
@@ -308,7 +308,7 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
                 </AnimatePresence>
               </div>
             ) : (
-              <div className="flex items-center gap-2 ml-0.5 shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 ml-0.5 shrink-0">
                 <Link
                   href="/register"
                   className="hidden md:inline-flex items-center justify-center h-9 px-3.5 whitespace-nowrap border border-[#C6A15B]/70 oz-text hover:bg-[#C6A15B] hover:text-[#111111] text-[10.5px] uppercase tracking-[0.16em] font-semibold transition-colors"
@@ -317,7 +317,7 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
                 </Link>
                 <Link
                   href="/login"
-                  className="inline-flex items-center justify-center h-9 px-3.5 sm:px-4 whitespace-nowrap bg-[#111111] dark:bg-[#C6A15B] text-[#FAF7F0] dark:text-[#111111] hover:opacity-90 text-[10.5px] uppercase tracking-[0.16em] font-semibold transition-opacity"
+                  className="inline-flex items-center justify-center h-8 sm:h-9 px-2.5 sm:px-4 whitespace-nowrap bg-[#111111] dark:bg-[#C6A15B] text-[#FAF7F0] dark:text-[#111111] hover:opacity-90 text-[10px] sm:text-[10.5px] uppercase tracking-[0.12em] sm:tracking-[0.16em] font-semibold transition-opacity"
                 >
                   Sign In
                 </Link>
@@ -334,21 +334,21 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t oz-border mt-3"
+              className="overflow-hidden border-t oz-border mt-2.5 sm:mt-3"
             >
-              <div className="max-w-3xl mx-auto px-4 pt-3 pb-1 flex items-center gap-3">
+              <div className="max-w-3xl mx-auto px-3 sm:px-4 pt-2.5 pb-1 flex items-center gap-2 sm:gap-3">
                 <Search className="w-4 h-4 text-[#C6A15B] shrink-0" />
                 <input
                   type="text"
                   autoFocus
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
-                  placeholder="Search solitaire rings, 22K bridal chokers, GIA diamonds, platinum..."
-                  className="flex-1 bg-transparent py-2 text-sm oz-text placeholder:opacity-50 focus:outline-none min-w-0"
+                  placeholder="Search solitaire rings, 22K gold, bridal..."
+                  className="flex-1 bg-transparent py-2 text-base sm:text-sm oz-text placeholder:opacity-50 focus:outline-none min-w-0"
                 />
                 <button
                   type="submit"
-                  className="h-9 px-4 whitespace-nowrap bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-[10.5px] uppercase tracking-[0.18em] font-semibold shrink-0"
+                  className="h-9 px-3.5 sm:px-4 whitespace-nowrap bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-[10.5px] uppercase tracking-[0.16em] font-semibold shrink-0"
                 >
                   Search
                 </button>
@@ -374,21 +374,24 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] oz-sidebar border-r z-50 flex flex-col p-6 overflow-y-auto shadow-2xl"
+              className="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] oz-sidebar border-r z-50 flex flex-col p-5 sm:p-6 overflow-y-auto shadow-2xl"
             >
-              <div className="flex items-center justify-between pb-5 border-b oz-border">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b oz-border">
                 <BrandLogo variant="auto" compact />
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Close navigation"
-                  className="p-1.5 oz-muted hover:text-[#C6A15B]"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <ThemeToggleButton />
+                  <button
+                    type="button"
+                    onClick={() => setMobileOpen(false)}
+                    aria-label="Close navigation"
+                    className="p-1.5 oz-muted hover:text-[#C6A15B]"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
 
-              <div className="py-6 flex flex-col gap-1 flex-1">
+              <div className="py-5 flex flex-col gap-1 flex-1">
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#C6A15B] mb-2 font-semibold">
                   Collections
                 </p>
@@ -407,6 +410,20 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
                   );
                 })}
                 <Link
+                  href={user ? '/account?tab=wishlist' : '/login'}
+                  className="py-2.5 text-sm tracking-[0.14em] uppercase border-b oz-border oz-text hover:text-[#C6A15B] transition-colors flex items-center justify-between"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Heart className="w-4 h-4 text-[#C6A15B]" />
+                    Saved Wishlist
+                  </span>
+                  {user && user.wishlist.length > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-[#C6A15B] text-[#111111] text-[10px] font-bold">
+                      {user.wishlist.length}
+                    </span>
+                  )}
+                </Link>
+                <Link
                   href="/contact"
                   className={`py-2.5 text-sm tracking-[0.14em] uppercase border-b oz-border transition-colors ${
                     pathname === '/contact' ? 'text-[#C6A15B] font-semibold' : 'oz-text hover:text-[#C6A15B]'
@@ -421,6 +438,15 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
                     className="mt-4 py-3 px-4 bg-[#C6A15B] text-[#111111] text-xs font-semibold uppercase tracking-[0.2em] text-center"
                   >
                     Open {portalLink.label}
+                  </Link>
+                )}
+
+                {user && (
+                  <Link
+                    href="/account"
+                    className="mt-3 py-3 px-4 border oz-border oz-text text-xs uppercase tracking-[0.2em] text-center font-semibold"
+                  >
+                    My Account &amp; Orders
                   </Link>
                 )}
 

@@ -78,16 +78,16 @@ export function JewelleryCard({ product }: { product: Product }) {
           />
         )}
 
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1 sm:gap-1.5 max-w-[calc(100%-3.25rem)]">
           {product.specifications?.certificateAuthority &&
             product.specifications.certificateAuthority !== 'None' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#111111]/85 text-[#E8D8B5] text-[10px] uppercase tracking-[0.16em] backdrop-blur-xs">
-                <ShieldCheck className="w-3 h-3 text-[#D4AF76]" />
-                {product.specifications.certificateAuthority}
+              <span className="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-[#111111]/85 text-[#E8D8B5] text-[8.5px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.16em] backdrop-blur-xs truncate">
+                <ShieldCheck className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#D4AF76] shrink-0" />
+                <span className="truncate">{product.specifications.certificateAuthority}</span>
               </span>
             )}
           {product.isBestseller && (
-            <span className="inline-flex items-center px-2.5 py-0.5 bg-[#C6A15B] text-[#111111] text-[10px] font-semibold uppercase tracking-[0.16em]">
+            <span className="inline-flex items-center w-fit px-1.5 sm:px-2.5 py-0.5 bg-[#C6A15B] text-[#111111] text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em]">
               Bestseller
             </span>
           )}
@@ -101,13 +101,13 @@ export function JewelleryCard({ product }: { product: Product }) {
             e.stopPropagation();
             toggleWishlist(product._id);
           }}
-          className="absolute top-3 right-3 w-9 h-9 oz-card hover:bg-[#111111] hover:text-[#D4AF76] flex items-center justify-center transition-colors duration-200 border"
+          className="absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 oz-card hover:bg-[#111111] hover:text-[#D4AF76] flex items-center justify-center transition-colors duration-200 border"
         >
-          <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#C6A15B] text-[#C6A15B]' : ''}`} />
+          <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isWishlisted ? 'fill-[#C6A15B] text-[#C6A15B]' : ''}`} />
         </button>
 
         {!product.isOwner && product.stock > 0 && (
-          <div className="absolute inset-x-3 bottom-3 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+          <div className="hidden sm:block absolute inset-x-3 bottom-3 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
             <button
               type="button"
               disabled={adding}
@@ -121,26 +121,26 @@ export function JewelleryCard({ product }: { product: Product }) {
         )}
       </Link>
 
-      <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold truncate">
+      <div className="p-3 sm:p-5 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-1 sm:mb-1.5">
+          <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#C6A15B] font-semibold truncate">
             {product.seller?.businessName || 'Orynza Atelier'}
           </span>
           {(product.avgRating || 0) > 0 && (
-            <span className="inline-flex items-center gap-1 text-[11px] oz-muted shrink-0">
-              <Star className="w-3 h-3 fill-[#C6A15B] text-[#C6A15B]" />
+            <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-[11px] oz-muted shrink-0">
+              <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#C6A15B] text-[#C6A15B]" />
               {product.avgRating}
             </span>
           )}
         </div>
 
-        <Link href={href} className="block mb-2">
-          <h3 className="font-serif text-[1.15rem] leading-snug oz-text group-hover:text-[#C6A15B] transition-colors line-clamp-2">
+        <Link href={href} className="block mb-1.5 sm:mb-2">
+          <h3 className="font-serif text-[0.95rem] sm:text-[1.15rem] leading-snug oz-text group-hover:text-[#C6A15B] transition-colors line-clamp-2">
             {product.name}
           </h3>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2 text-[11px] oz-muted mb-4">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 sm:gap-2 text-[10px] sm:text-[11px] oz-muted mb-3 sm:mb-4">
           <span>{product.metalType}</span>
           {product.purity && product.purity !== 'N/A' && (
             <>
@@ -156,21 +156,34 @@ export function JewelleryCard({ product }: { product: Product }) {
           )}
         </div>
 
-        <div className="mt-auto pt-3 border-t oz-border flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-2">
-            <span className="text-base font-semibold tracking-tight oz-text">
+        <div className="mt-auto pt-2.5 sm:pt-3 border-t oz-border flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2 min-w-0">
+            <span className="text-sm sm:text-base font-semibold tracking-tight oz-text">
               {formatINR(product.price)}
             </span>
             {product.compareAtPrice && product.compareAtPrice > product.price ? (
-              <span className="text-xs oz-muted line-through">
+              <span className="text-[10.5px] sm:text-xs oz-muted line-through">
                 {formatINR(product.compareAtPrice)}
               </span>
             ) : null}
           </div>
-          <span className="text-[10px] uppercase tracking-[0.16em] oz-muted">
+          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.16em] oz-muted truncate max-w-[100px]">
             {product.category?.name || 'Fine'}
           </span>
         </div>
+
+        {/* Always-accessible touch-friendly Add to Bag on mobile */}
+        {!product.isOwner && product.stock > 0 && (
+          <button
+            type="button"
+            disabled={adding}
+            onClick={handleQuickAdd}
+            className="sm:hidden mt-2.5 w-full py-2 px-2 bg-[#111111] dark:bg-[#C6A15B] text-[#FAF7F0] dark:text-[#111111] text-[10px] font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-1.5 active:opacity-85 disabled:opacity-50"
+          >
+            <ShoppingBag className="w-3 h-3 shrink-0" />
+            {adding ? 'Adding...' : 'Add to Bag'}
+          </button>
+        )}
       </div>
     </motion.article>
   );

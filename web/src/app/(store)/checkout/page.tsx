@@ -243,21 +243,21 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-      <div className="border-b oz-border pb-6 mb-10">
-        <p className="text-[11px] uppercase tracking-[0.28em] text-[#C6A15B] font-semibold mb-1">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+      <div className="border-b oz-border pb-5 sm:pb-6 mb-7 sm:mb-10">
+        <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#C6A15B] font-semibold mb-1">
           Insured Vault Checkout
         </p>
-        <h1 className="font-serif text-4xl oz-text">Delivery &amp; Payment</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl oz-text">Delivery &amp; Payment</h1>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-7 space-y-8">
+      <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10">
+        <div className="lg:col-span-7 space-y-6 sm:space-y-8">
           {/* Saved Addresses Selector */}
           {user?.addresses && user.addresses.length > 0 && (
-            <div className="oz-card border oz-border p-6">
+            <div className="oz-card border oz-border p-4 sm:p-6">
               <h2 className="font-serif text-xl oz-text mb-4 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#C6A15B]" /> Select Saved Delivery Address
+                <MapPin className="w-4 h-4 text-[#C6A15B] shrink-0" /> Select Saved Delivery Address
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {user.addresses.map(addr => {
@@ -289,7 +289,7 @@ export default function CheckoutPage() {
           )}
 
           {/* Shipping Address */}
-          <div className="oz-card border oz-border p-6 sm:p-8">
+          <div className="oz-card border oz-border p-4 sm:p-6 lg:p-8">
             <h2 className="font-serif text-2xl oz-text mb-5 flex items-center gap-2">
               <Truck className="w-5 h-5 text-[#C6A15B]" /> Insured Delivery Address
             </h2>
@@ -444,7 +444,7 @@ export default function CheckoutPage() {
 
         {/* Summary */}
         <aside className="lg:col-span-5">
-          <div className="oz-card border border-[#C6A15B]/45 p-7 sticky top-28">
+          <div className="oz-card border border-[#C6A15B]/45 p-5 sm:p-7 lg:sticky lg:top-28">
             <h2 className="font-serif text-2xl oz-text pb-4 mb-5 border-b oz-border">
               Vault Summary ({items.length})
             </h2>

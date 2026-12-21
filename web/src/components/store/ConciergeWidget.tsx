@@ -262,10 +262,10 @@ export function ConciergeWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className={`fixed bottom-22 right-4 sm:right-6 z-50 rounded-2xl oz-card border border-[#C6A15B]/55 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] flex flex-col overflow-hidden transition-[width,height] duration-300 ${
+            className={`fixed bottom-18 sm:bottom-22 inset-x-3 sm:inset-x-auto sm:right-6 z-50 rounded-2xl oz-card border border-[#C6A15B]/55 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] flex flex-col overflow-hidden transition-[width,height] duration-300 ${
               expanded
-                ? 'w-[min(520px,calc(100vw-2rem))] h-[min(680px,calc(100vh-8rem))]'
-                : 'w-[min(400px,calc(100vw-2rem))] h-[min(560px,calc(100vh-8rem))]'
+                ? 'sm:w-[min(520px,calc(100vw-2rem))] h-[min(680px,calc(100dvh-6.5rem))]'
+                : 'sm:w-[min(400px,calc(100vw-2rem))] h-[min(540px,calc(100dvh-6.5rem))]'
             }`}
           >
             {/* Luxury Obsidian & Champagne Header */}
@@ -507,7 +507,7 @@ export function ConciergeWidget() {
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   placeholder="Ask about 22K gold, solitaires, bridal styling..."
-                  className="flex-1 text-xs px-3.5 py-2.5 rounded-xl oz-input border focus:border-[#C6A15B]"
+                  className="flex-1 text-base sm:text-xs px-3.5 py-2.5 rounded-xl oz-input border focus:border-[#C6A15B] min-w-0"
                 />
                 <button
                   type="submit"
@@ -552,7 +552,7 @@ export function ConciergeWidget() {
         whileTap={{ scale: 0.97 }}
         onClick={() => setOpen(v => !v)}
         aria-label={open ? 'Close Orynza Private Concierge' : 'Open Orynza Private Concierge'}
-        className="fixed bottom-5 right-4 sm:right-6 z-50 h-12 px-4 sm:px-5 rounded-full bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] border border-[#C6A15B]/70 shadow-[0_12px_32px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_38px_rgba(198,161,91,0.35)] transition-shadow flex items-center gap-2.5"
+        className="fixed bottom-4 right-3 sm:bottom-5 sm:right-6 z-50 h-11 sm:h-12 px-3.5 sm:px-5 rounded-full bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] border border-[#C6A15B]/70 shadow-[0_12px_32px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_38px_rgba(198,161,91,0.35)] transition-shadow flex items-center gap-2.5"
       >
         <span className="relative flex items-center justify-center">
           {open ? <X className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}

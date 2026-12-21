@@ -124,34 +124,34 @@ export function DashboardShell({
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/60" onClick={() => setSidebarOpen(false)} />
-          <aside className="absolute left-0 top-0 bottom-0 w-72">{SidebarContent}</aside>
+          <aside className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw]">{SidebarContent}</aside>
         </div>
       )}
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 oz-topbar backdrop-blur-md border-b oz-border px-4 sm:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 h-15 sm:h-16 oz-topbar backdrop-blur-md border-b oz-border px-3.5 sm:px-8 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-[#C6A15B]"
+              className="lg:hidden p-2 -ml-1.5 text-[#C6A15B] shrink-0"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="font-serif text-xl sm:text-2xl oz-text font-normal tracking-wide">
+            <h1 className="font-serif text-lg sm:text-2xl oz-text font-normal tracking-wide truncate">
               {portalTitle}
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <ThemeToggleButton showLabel />
             <div className="text-right hidden sm:block">
               <p className="text-xs font-medium oz-text">{user?.name}</p>
               <p className="text-[10px] uppercase tracking-[0.18em] text-[#C6A15B] font-semibold">{user?.role}</p>
             </div>
-            <div className="w-9 h-9 oz-card border border-[#C6A15B]/50 text-[#C6A15B] font-serif flex items-center justify-center font-semibold">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 oz-card border border-[#C6A15B]/50 text-[#C6A15B] font-serif flex items-center justify-center font-semibold shrink-0">
               {user?.name?.charAt(0).toUpperCase() || 'O'}
             </div>
           </div>

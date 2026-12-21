@@ -62,12 +62,12 @@ function BuyerRegisterContent() {
 
   return (
     <PageEnter>
-      <div className="min-h-screen oz-page flex items-center justify-center px-4 py-12 relative">
-        <div className="absolute top-5 right-5">
+      <div className="min-h-screen oz-page flex items-center justify-center px-4 pt-16 pb-10 sm:py-12 relative">
+        <div className="absolute top-4 right-4 sm:top-5 sm:right-5">
           <ThemeToggleButton showLabel />
         </div>
 
-        <div className="w-full max-w-md oz-card border oz-border p-8 sm:p-10 shadow-sm">
+        <div className="w-full max-w-md oz-card border oz-border p-6 sm:p-10 shadow-sm">
           <div className="mb-7 flex justify-center">
             <BrandLogo variant="auto" />
           </div>

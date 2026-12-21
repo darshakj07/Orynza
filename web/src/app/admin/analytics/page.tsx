@@ -249,7 +249,7 @@ export default function AdminAnalyticsSettingsPage() {
               className="w-full px-3.5 py-2.5 oz-input border text-xs"
             />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-[11px] oz-muted mb-1 font-medium">Default Commission Rate (%)</label>
               <input

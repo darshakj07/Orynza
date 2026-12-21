@@ -161,17 +161,17 @@ export function ProductDetailClient({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-14">
       <Link
         href="/jewellery"
-        className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] oz-muted hover:text-[#C6A15B] mb-8 transition-colors"
+        className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.2em] oz-muted hover:text-[#C6A15B] mb-5 sm:mb-8 transition-colors"
       >
         <ChevronLeft className="w-3.5 h-3.5" /> Back to Jewellery Vault
       </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
         {/* Left: Luxury Gallery with Optical Zoom */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-3 sm:space-y-4">
           <div
             onClick={() => setZoomed(z => !z)}
             onMouseMove={e => {
@@ -195,20 +195,20 @@ export function ProductDetailClient({
               }}
               className="w-full h-full object-cover transition-transform duration-300 ease-out"
             />
-            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#111111]/85 text-[#E8D8B5] text-[10px] uppercase tracking-[0.18em]">
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[#111111]/85 text-[#E8D8B5] text-[10px] uppercase tracking-[0.16em]">
               <ZoomIn className="w-3.5 h-3.5 text-[#D4AF76]" />
-              {zoomed ? 'Click to Reset' : 'Click to Zoom'}
+              {zoomed ? 'Tap to Reset' : 'Tap to Zoom'}
             </span>
           </div>
 
           {images.length > 1 && (
-            <div className="flex gap-3 overflow-x-auto pb-1">
+            <div className="flex gap-2.5 sm:gap-3 overflow-x-auto pb-1 no-scrollbar">
               {images.map((img, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActiveImg(idx)}
-                  className={`w-20 h-20 shrink-0 border overflow-hidden transition-all ${
+                  className={`w-16 h-16 sm:w-20 sm:h-20 shrink-0 border overflow-hidden transition-all ${
                     idx === activeImg
                       ? 'border-[#C6A15B] ring-1 ring-[#C6A15B]'
                       : 'oz-border opacity-70 hover:opacity-100'
@@ -229,30 +229,30 @@ export function ProductDetailClient({
         </div>
 
         {/* Right: Jewellery Details & Specifications */}
-        <div className="lg:col-span-6 flex flex-col">
-          <div className="flex flex-wrap items-center gap-3 mb-3">
+        <div className="lg:col-span-6 flex flex-col min-w-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2.5 sm:mb-3">
             {product.seller && (
               <Link
                 href={`/jewellery?seller=${product.seller.slug}`}
-                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-[#C6A15B] font-semibold hover:opacity-80"
+                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#C6A15B] font-semibold hover:opacity-80"
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 {product.seller.businessName}
               </Link>
             )}
             {product.category && (
-              <span className="text-[11px] uppercase tracking-[0.2em] oz-muted">
+              <span className="text-[11px] uppercase tracking-[0.18em] oz-muted">
                 · {product.category.name}
               </span>
             )}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight oz-text font-normal mb-4">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight oz-text font-normal mb-3 sm:mb-4">
             {product.name}
           </h1>
 
-          <div className="flex items-center gap-4 mb-6">
-            <div className="flex items-baseline gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-5 sm:mb-6">
+            <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
               <span className="text-2xl sm:text-3xl font-semibold oz-text">
                 {formatINR(product.price)}
               </span>
@@ -267,9 +267,9 @@ export function ProductDetailClient({
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pb-6 mb-6 border-b oz-border">
+          <div className="flex flex-wrap items-center gap-3 pb-5 sm:pb-6 mb-5 sm:mb-6 border-b oz-border">
             <span
-              className={`px-3 py-1 text-[10.5px] uppercase tracking-[0.18em] font-semibold ${
+              className={`px-3 py-1 text-[10.5px] uppercase tracking-[0.16em] font-semibold ${
                 product.stock > 0
                   ? 'bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111]'
                   : 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300'
@@ -285,11 +285,11 @@ export function ProductDetailClient({
             )}
           </div>
 
-          <p className="text-sm oz-muted leading-relaxed mb-8">{product.description}</p>
+          <p className="text-sm oz-muted leading-relaxed mb-6 sm:mb-8">{product.description}</p>
 
           {/* Actions */}
           {product.stock > 0 && !product.isOwner ? (
-            <div className="space-y-4 mb-8">
+            <div className="space-y-3.5 sm:space-y-4 mb-7 sm:mb-8">
               <div className="flex items-center gap-4">
                 <span className="text-[11px] uppercase tracking-[0.2em] oz-muted font-semibold">
                   Quantity
@@ -313,39 +313,41 @@ export function ProductDetailClient({
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   disabled={adding || buyingNow}
                   onClick={handleAddToBag}
-                  className="flex-1 py-4 px-6 bg-[#111111] dark:bg-[#C6A15B] hover:bg-[#C6A15B] dark:hover:bg-[#D4AF76] text-[#FAF7F0] dark:text-[#111111] hover:text-[#111111] text-xs font-semibold uppercase tracking-[0.22em] flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
+                  className="w-full sm:flex-1 py-3.5 sm:py-4 px-5 sm:px-6 bg-[#111111] dark:bg-[#C6A15B] hover:bg-[#C6A15B] dark:hover:bg-[#D4AF76] text-[#FAF7F0] dark:text-[#111111] hover:text-[#111111] text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.22em] flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
                 >
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
                   {adding ? 'Adding to Bag...' : `Add to Bag · ${formatINR(product.price * qty)}`}
                 </button>
-                <button
-                  type="button"
-                  disabled={adding || buyingNow}
-                  onClick={handleBuyNow}
-                  className="py-4 px-6 border border-[#111111] dark:border-[#C6A15B] bg-[#C6A15B]/15 hover:bg-[#C6A15B] text-[#111111] dark:text-[#FAF7F0] dark:hover:text-[#111111] text-xs font-semibold uppercase tracking-[0.2em] flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
-                >
-                  {buyingNow ? 'Preparing...' : 'Buy Now'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => toggleWishlist(product._id)}
-                  aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
-                  className="py-4 px-5 border border-[#C6A15B] oz-card hover:bg-[#C6A15B]/15 oz-text text-xs font-semibold uppercase tracking-[0.2em] flex items-center justify-center gap-2 transition-colors"
-                >
-                  <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#C6A15B] text-[#C6A15B]' : ''}`} />
-                  <span className="sm:hidden">{isWishlisted ? 'Saved' : 'Wishlist'}</span>
-                </button>
+                <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3">
+                  <button
+                    type="button"
+                    disabled={adding || buyingNow}
+                    onClick={handleBuyNow}
+                    className="py-3.5 sm:py-4 px-4 sm:px-6 border border-[#111111] dark:border-[#C6A15B] bg-[#C6A15B]/15 hover:bg-[#C6A15B] text-[#111111] dark:text-[#FAF7F0] dark:hover:text-[#111111] text-xs font-semibold uppercase tracking-[0.18em] flex items-center justify-center gap-2 transition-colors disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {buyingNow ? 'Preparing...' : 'Buy Now'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product._id)}
+                    aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
+                    className="py-3.5 sm:py-4 px-4 sm:px-5 border border-[#C6A15B] oz-card hover:bg-[#C6A15B]/15 oz-text text-xs font-semibold uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <Heart className={`w-4 h-4 shrink-0 ${isWishlisted ? 'fill-[#C6A15B] text-[#C6A15B]' : ''}`} />
+                    <span className="sm:hidden">{isWishlisted ? 'Saved' : 'Wishlist'}</span>
+                  </button>
+                </div>
               </div>
             </div>
           ) : null}
 
           {/* Assurance Policies */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-7 sm:mb-8">
             <div className="p-3.5 oz-card border oz-border flex items-start gap-2.5">
               <Truck className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
               <div>
@@ -370,15 +372,15 @@ export function ProductDetailClient({
           </div>
 
           {/* Category-Specific Jewellery Specifications */}
-          <div className="oz-card border oz-border p-6">
-            <h2 className="text-xs uppercase tracking-[0.24em] text-[#C6A15B] font-sans font-semibold mb-4 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4" /> Jewellery Specifications &amp; Provenance
+          <div className="oz-card border oz-border p-4 sm:p-6">
+            <h2 className="text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#C6A15B] font-sans font-semibold mb-4 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 shrink-0" /> Jewellery Specifications &amp; Provenance
             </h2>
             <dl className="divide-y divide-[var(--oz-border)] text-xs">
               {specRows.map(row => (
-                <div key={row.label} className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="oz-muted">{row.label}</dt>
-                  <dd className="font-medium oz-text text-right">{row.value}</dd>
+                <div key={row.label} className="py-2.5 flex items-start justify-between gap-3 sm:gap-4">
+                  <dt className="oz-muted shrink-0">{row.label}</dt>
+                  <dd className="font-medium oz-text text-right break-words min-w-0">{row.value}</dd>
                 </div>
               ))}
             </dl>
@@ -387,13 +389,13 @@ export function ProductDetailClient({
       </div>
 
       {/* Verified Patron Reviews */}
-      <section className="mt-16 pt-12 border-t oz-border">
-        <h2 className="font-serif text-3xl oz-text mb-6">
+      <section className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t oz-border">
+        <h2 className="font-serif text-2xl sm:text-3xl oz-text mb-6">
           Patron Reviews ({product.ratingCount || 0})
         </h2>
 
         {canRate && (
-          <form onSubmit={handleSubmitReview} className="oz-card border oz-border p-6 mb-8 max-w-2xl">
+          <form onSubmit={handleSubmitReview} className="oz-card border oz-border p-5 sm:p-6 mb-8 max-w-2xl">
             <p className="text-xs uppercase tracking-[0.2em] text-[#C6A15B] font-semibold mb-3">
               Share Your Verified Review
             </p>
@@ -418,7 +420,7 @@ export function ProductDetailClient({
               value={reviewText}
               onChange={e => setReviewText(e.target.value)}
               placeholder="Describe craftsmanship, finish, and packaging..."
-              className="w-full p-3 oz-input border text-xs mb-4"
+              className="w-full p-3 oz-input border text-sm sm:text-xs mb-4"
             />
             <button
               type="submit"
@@ -431,14 +433,14 @@ export function ProductDetailClient({
         )}
 
         {product.ratings && product.ratings.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {product.ratings.map((r, i) => (
-              <div key={i} className="oz-card border oz-border p-5">
-                <div className="flex items-center justify-between mb-2">
+              <div key={i} className="oz-card border oz-border p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-xs font-semibold oz-text">
                     {typeof r.userId === 'object' ? r.userId?.name : 'Verified Patron'}
                   </span>
-                  <span className="text-[11px] oz-muted">{formatDate(r.createdAt)}</span>
+                  <span className="text-[11px] oz-muted shrink-0">{formatDate(r.createdAt)}</span>
                 </div>
                 <div className="flex items-center gap-0.5 mb-2">
                   {[1, 2, 3, 4, 5].map(s => (
@@ -461,9 +463,9 @@ export function ProductDetailClient({
 
       {/* Related Creations */}
       {related.length > 0 && (
-        <section className="mt-16 pt-12 border-t oz-border">
-          <h2 className="font-serif text-3xl oz-text mb-8">Related Creations</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <section className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t oz-border">
+          <h2 className="font-serif text-2xl sm:text-3xl oz-text mb-6 sm:mb-8">Related Creations</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {related.map(item => (
               <JewelleryCard key={item._id} product={item} />
             ))}

@@ -107,13 +107,13 @@ export default function ContactSupportPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-      <div className="border-b oz-border pb-6 mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+      <div className="border-b oz-border pb-5 sm:pb-6 mb-7 sm:mb-10 flex flex-wrap items-end justify-between gap-3 sm:gap-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#C6A15B] font-semibold mb-1">
+          <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#C6A15B] font-semibold mb-1">
             Private Client Care
           </p>
-          <h1 className="font-serif text-4xl oz-text">Contact &amp; Support Tickets</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl oz-text">Contact &amp; Support Tickets</h1>
           <p className="text-xs oz-muted mt-2 max-w-2xl">
             Need help with an insured jewellery delivery, BIS/GIA certification, return request, or seller inquiry?
             Raise a support ticket below and our Client Care team will resolve it promptly.

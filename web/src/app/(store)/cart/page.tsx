@@ -148,17 +148,17 @@ export default function CartPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-      <div className="border-b oz-border pb-6 mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+      <div className="border-b oz-border pb-5 sm:pb-6 mb-7 sm:mb-10 flex flex-wrap items-end justify-between gap-3 sm:gap-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#C6A15B] font-semibold mb-1">
+          <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#C6A15B] font-semibold mb-1">
             Private Selection
           </p>
-          <h1 className="font-serif text-4xl oz-text">
+          <h1 className="font-serif text-3xl sm:text-4xl oz-text">
             Shopping Bag ({totalUnits})
           </h1>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4 sm:gap-5">
           {items.length > 0 && (
             <button
               type="button"
@@ -171,7 +171,7 @@ export default function CartPage() {
           )}
           <Link
             href="/jewellery"
-            className="text-xs uppercase tracking-[0.18em] oz-muted hover:text-[#C6A15B] transition-colors"
+            className="text-xs uppercase tracking-[0.16em] sm:tracking-[0.18em] oz-muted hover:text-[#C6A15B] transition-colors"
           >
             Continue Exploring →
           </Link>
@@ -179,16 +179,16 @@ export default function CartPage() {
       </div>
 
       {items.length === 0 ? (
-        <div className="oz-card border oz-border p-14 sm:p-16 text-center">
+        <div className="oz-card border oz-border p-8 sm:p-14 lg:p-16 text-center">
           <ShoppingBag className="w-10 h-10 text-[#C6A15B]/75 mx-auto mb-4" />
           <h2 className="font-serif text-2xl oz-text mb-2">Your Shopping Bag is Empty</h2>
           <p className="text-xs oz-muted mb-7 max-w-md mx-auto">
             Explore certified 22K gold, GIA solitaire diamonds, and heirloom bridal creations crafted by verified houses.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
             <Link
               href="/jewellery"
-              className="inline-flex px-8 py-3.5 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-xs uppercase tracking-[0.2em] font-semibold"
+              className="inline-flex justify-center px-8 py-3.5 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-xs uppercase tracking-[0.2em] font-semibold"
             >
               Explore Collection
             </Link>
@@ -196,13 +196,13 @@ export default function CartPage() {
               <>
                 <Link
                   href="/login?next=/cart"
-                  className="inline-flex items-center gap-1.5 px-6 py-3.5 border border-[#C6A15B] oz-text hover:bg-[#C6A15B]/15 text-xs uppercase tracking-[0.18em] font-semibold"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 border border-[#C6A15B] oz-text hover:bg-[#C6A15B]/15 text-xs uppercase tracking-[0.18em] font-semibold"
                 >
                   <LogIn className="w-3.5 h-3.5" /> Sign In
                 </Link>
                 <Link
                   href="/register?next=/cart"
-                  className="inline-flex items-center gap-1.5 px-6 py-3.5 border oz-border oz-muted hover:text-[#C6A15B] text-xs uppercase tracking-[0.18em] font-semibold"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 border oz-border oz-muted hover:text-[#C6A15B] text-xs uppercase tracking-[0.18em] font-semibold"
                 >
                   <UserPlus className="w-3.5 h-3.5" /> Create Buyer Account
                 </Link>
@@ -211,8 +211,8 @@ export default function CartPage() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+          <div className="lg:col-span-8 space-y-3.5 sm:space-y-4">
             {!user && (
               <div className="oz-card-alt border border-[#C6A15B]/55 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <p className="oz-text">
@@ -235,11 +235,11 @@ export default function CartPage() {
               return (
                 <div
                   key={p._id}
-                  className="oz-card border oz-border p-5 flex flex-col sm:flex-row gap-5 items-start sm:items-center"
+                  className="oz-card border oz-border p-4 sm:p-5 flex flex-row gap-3.5 sm:gap-5 items-start sm:items-center"
                 >
                   <Link
                     href={`/products/${p.slug || p._id}`}
-                    className="w-24 h-28 oz-card-alt border oz-border shrink-0 overflow-hidden"
+                    className="w-20 h-24 sm:w-24 sm:h-28 oz-card-alt border oz-border shrink-0 overflow-hidden"
                   >
                     <img
                       src={getAssetUrl(p.images?.[0])}
@@ -252,53 +252,59 @@ export default function CartPage() {
                   </Link>
 
                   <div className="flex-1 min-w-0">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold">
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#C6A15B] font-semibold truncate">
                       {p.seller?.businessName || 'Verified House'}
                     </p>
                     <Link href={`/products/${p.slug || p._id}`}>
-                      <h3 className="font-serif text-xl oz-text hover:text-[#C6A15B] transition-colors">
+                      <h3 className="font-serif text-lg sm:text-xl oz-text hover:text-[#C6A15B] transition-colors leading-snug">
                         {p.name}
                       </h3>
                     </Link>
-                    <p className="text-xs oz-muted mt-1">
+                    <p className="text-[11px] sm:text-xs oz-muted mt-0.5 sm:mt-1">
                       {p.metalType}
                       {p.purity && p.purity !== 'N/A' ? ` · ${p.purity}` : ''} · {formatINR(p.price)} each
                     </p>
 
-                    <div className="flex items-center gap-4 mt-4">
-                      <div className="inline-flex items-center border oz-border oz-page">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mt-3 sm:mt-4">
+                      <div className="flex items-center gap-3 sm:gap-4">
+                        <div className="inline-flex items-center border oz-border oz-page">
+                          <button
+                            type="button"
+                            disabled={busyId === p._id || item.quantity <= 1}
+                            onClick={() => updateQty(p._id, item.quantity - 1, p.stock)}
+                            aria-label="Decrease quantity"
+                            className="px-2.5 sm:px-3 py-1 text-xs oz-text hover:bg-[#C6A15B]/15 disabled:opacity-40"
+                          >
+                            −
+                          </button>
+                          <span className="px-2.5 sm:px-3 py-1 text-xs font-semibold oz-text">{item.quantity}</span>
+                          <button
+                            type="button"
+                            disabled={busyId === p._id || item.quantity >= p.stock}
+                            onClick={() => updateQty(p._id, item.quantity + 1, p.stock)}
+                            aria-label="Increase quantity"
+                            className="px-2.5 sm:px-3 py-1 text-xs oz-text hover:bg-[#C6A15B]/15 disabled:opacity-40"
+                          >
+                            +
+                          </button>
+                        </div>
                         <button
                           type="button"
-                          disabled={busyId === p._id || item.quantity <= 1}
-                          onClick={() => updateQty(p._id, item.quantity - 1, p.stock)}
-                          aria-label="Decrease quantity"
-                          className="px-3 py-1 text-xs oz-text hover:bg-[#C6A15B]/15 disabled:opacity-40"
+                          disabled={busyId === p._id}
+                          onClick={() => removeItem(p._id)}
+                          className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.12em] text-rose-600 dark:text-rose-400 hover:underline"
                         >
-                          −
-                        </button>
-                        <span className="px-3 py-1 text-xs font-semibold oz-text">{item.quantity}</span>
-                        <button
-                          type="button"
-                          disabled={busyId === p._id || item.quantity >= p.stock}
-                          onClick={() => updateQty(p._id, item.quantity + 1, p.stock)}
-                          aria-label="Increase quantity"
-                          className="px-3 py-1 text-xs oz-text hover:bg-[#C6A15B]/15 disabled:opacity-40"
-                        >
-                          +
+                          <Trash2 className="w-3.5 h-3.5" /> Remove
                         </button>
                       </div>
-                      <button
-                        type="button"
-                        disabled={busyId === p._id}
-                        onClick={() => removeItem(p._id)}
-                        className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-rose-600 dark:text-rose-400 hover:underline"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" /> Remove
-                      </button>
+
+                      <p className="sm:hidden text-base font-semibold oz-text">
+                        {formatINR(p.price * item.quantity)}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="text-right self-end sm:self-center">
+                  <div className="hidden sm:block text-right shrink-0">
                     <p className="text-lg font-semibold oz-text">{formatINR(p.price * item.quantity)}</p>
                   </div>
                 </div>
@@ -307,7 +313,7 @@ export default function CartPage() {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="oz-card border border-[#C6A15B]/45 p-7 sticky top-28">
+            <div className="oz-card border border-[#C6A15B]/45 p-5 sm:p-7 lg:sticky lg:top-28">
               <h2 className="font-serif text-2xl oz-text pb-4 mb-5 border-b oz-border">Order Summary</h2>
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between oz-muted">

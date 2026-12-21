@@ -247,14 +247,14 @@ export function CatalogueView({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
       {/* Header */}
-      <div className="border-b oz-border pb-8 mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="border-b oz-border pb-6 sm:pb-8 mb-6 sm:mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#C6A15B] font-semibold mb-2">
+          <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.3em] text-[#C6A15B] font-semibold mb-1.5 sm:mb-2">
             Orynza Curated Vault
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl oz-text font-normal">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl oz-text font-normal">
             {activeCategoryObj ? activeCategoryObj.name : heading}
           </h1>
           <p className="text-xs sm:text-sm oz-muted mt-2 max-w-xl">
@@ -262,8 +262,8 @@ export function CatalogueView({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 sm:flex-none sm:w-64">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+          <div className="relative w-full sm:w-64">
             <Search className="w-4 h-4 text-[#C6A15B] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -273,34 +273,36 @@ export function CatalogueView({
                 setPage(1);
               }}
               placeholder="Search piece, stone, purity..."
-              className="w-full pl-9 pr-3 py-2.5 oz-input border text-xs"
+              className="w-full pl-9 pr-3 py-2.5 oz-input border text-base sm:text-xs"
             />
           </div>
 
-          <select
-            value={sort}
-            onChange={e => {
-              setSort(e.target.value);
-              setPage(1);
-            }}
-            aria-label="Sort jewellery"
-            className="px-3.5 py-2.5 oz-input border text-xs"
-          >
-            <option value="newest">New Arrivals</option>
-            <option value="bestsellers">Bestsellers</option>
-            <option value="popularity">Most Popular</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-            <option value="rating">Highest Rated</option>
-          </select>
+          <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3">
+            <select
+              value={sort}
+              onChange={e => {
+                setSort(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Sort jewellery"
+              className="w-full sm:w-auto px-3 sm:px-3.5 py-2.5 oz-input border text-xs"
+            >
+              <option value="newest">New Arrivals</option>
+              <option value="bestsellers">Bestsellers</option>
+              <option value="popularity">Most Popular</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
 
-          <button
-            type="button"
-            onClick={() => setMobileFilterOpen(true)}
-            className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-xs uppercase tracking-[0.16em] font-semibold"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" /> Filters
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileFilterOpen(true)}
+              className="lg:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-xs uppercase tracking-[0.16em] font-semibold"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" /> Filters
+            </button>
+          </div>
         </div>
       </div>
 
@@ -315,7 +317,7 @@ export function CatalogueView({
 
         {/* Product List */}
         <div className="lg:col-span-9">
-          <div className="flex items-center justify-between mb-5 text-xs oz-muted">
+          <div className="flex items-center justify-between mb-4 sm:mb-5 text-xs oz-muted">
             <span>
               Showing <strong className="oz-text">{products.length}</strong> of{' '}
               <strong className="oz-text">{pagination.total}</strong> certified creations
@@ -326,30 +328,30 @@ export function CatalogueView({
             <ProductCardSkeleton count={6} />
           ) : products.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
                 {products.map(p => (
                   <JewelleryCard key={p._id} product={p} />
                 ))}
               </div>
 
               {pagination.pages > 1 && (
-                <div className="mt-12 flex items-center justify-center gap-3">
+                <div className="mt-10 sm:mt-12 flex items-center justify-center gap-2 sm:gap-3">
                   <button
                     type="button"
                     disabled={page <= 1}
                     onClick={() => setPage(p => Math.max(1, p - 1))}
-                    className="inline-flex items-center gap-1 px-4 py-2 border oz-border oz-card oz-text text-xs uppercase tracking-widest disabled:opacity-40"
+                    className="inline-flex items-center gap-1 px-3.5 sm:px-4 py-2 border oz-border oz-card oz-text text-xs uppercase tracking-widest disabled:opacity-40"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" /> Prev
                   </button>
-                  <span className="text-xs oz-muted px-3">
+                  <span className="text-xs oz-muted px-2 sm:px-3">
                     Page {pagination.page} of {pagination.pages}
                   </span>
                   <button
                     type="button"
                     disabled={page >= pagination.pages}
                     onClick={() => setPage(p => p + 1)}
-                    className="inline-flex items-center gap-1 px-4 py-2 border oz-border oz-card oz-text text-xs uppercase tracking-widest disabled:opacity-40"
+                    className="inline-flex items-center gap-1 px-3.5 sm:px-4 py-2 border oz-border oz-card oz-text text-xs uppercase tracking-widest disabled:opacity-40"
                   >
                     Next <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -357,7 +359,7 @@ export function CatalogueView({
               )}
             </>
           ) : (
-            <div className="oz-card border oz-border p-14 text-center">
+            <div className="oz-card border oz-border p-8 sm:p-14 text-center">
               <p className="font-serif text-2xl oz-text mb-2">No Pieces Match Your Selection</p>
               <p className="text-xs oz-muted mb-6">
                 Refine your metal, purity, or price filters to discover more creations.
@@ -380,21 +382,23 @@ export function CatalogueView({
       {mobileFilterOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/60" onClick={() => setMobileFilterOpen(false)} />
-          <div className="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] oz-page p-6 overflow-y-auto shadow-2xl border-l oz-border">
-            <div className="flex items-center justify-between mb-5">
+          <div className="absolute right-0 inset-y-0 w-80 max-w-[88vw] oz-page shadow-2xl border-l oz-border flex flex-col">
+            <div className="flex items-center justify-between px-5 py-4 border-b oz-border shrink-0">
               <span className="font-serif text-xl oz-text">Refine Vault</span>
-              <button type="button" onClick={() => setMobileFilterOpen(false)} aria-label="Close filters" className="oz-text">
+              <button type="button" onClick={() => setMobileFilterOpen(false)} aria-label="Close filters" className="p-1 oz-text">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            {FilterControls}
-            <button
-              type="button"
-              onClick={() => setMobileFilterOpen(false)}
-              className="mt-6 w-full py-3 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-xs uppercase tracking-[0.2em] font-semibold"
-            >
-              Show Results ({pagination.total})
-            </button>
+            <div className="flex-1 overflow-y-auto p-5">{FilterControls}</div>
+            <div className="p-4 border-t oz-border oz-card shrink-0">
+              <button
+                type="button"
+                onClick={() => setMobileFilterOpen(false)}
+                className="w-full py-3 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-xs uppercase tracking-[0.2em] font-semibold"
+              >
+                Show Results ({pagination.total})
+              </button>
+            </div>
           </div>
         </div>
       )}
