@@ -1,0 +1,21 @@
+{
+  "name": "orynza-marketplace",
+  "version": "3.0.0",
+  "description": "Orynza — Luxury Jewellery Multi-Vendor Marketplace (Next.js App Router + TypeScript + Express + MongoDB Atlas)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run web\"",
+    "server": "cd server && npm start",
+    "web": "cd web && npm run dev",
+    "build": "cd web && npm run build",
+    "start": "concurrently \"npm run server\" \"cd web && npm run start\"",
+    "test": "cd server && npm test",
+    "typecheck": "cd web && npm run typecheck",
+    "install-all": "npm install && cd server && npm install && cd ../web && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

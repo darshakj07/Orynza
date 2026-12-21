@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./server
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./server/.env
+    environment:
+      PORT: "4000"
+      NODE_ENV: "production"
+      CLIENT_URL: "http://localhost:3000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        BACKEND_URL: "http://backend:4000"
+    ports:
+      - "3000:3000"
+    environment:
+      BACKEND_URL: "http://backend:4000"
+      NEXT_PUBLIC_SITE_URL: "http://localhost:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
