@@ -18,28 +18,6 @@ export const buyerRegisterSchema = z
     path: ['confirmPassword']
   });
 
-export const sellerRegisterSchema = z.object({
-  name: z.string().min(2, 'Owner full name is required'),
-  email: z.string().email('Valid business email is required'),
-  phone: z.string().regex(/^[0-9]{10}$/, 'Phone number must be 10 digits'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-  businessName: z.string().min(2, 'Jewellery house / business name is required'),
-  tagline: z.string().optional(),
-  description: z.string().optional(),
-  addressLine1: z.string().min(5, 'Business street address is required'),
-  city: z.string().min(2, 'City is required'),
-  state: z.string().min(2, 'State is required'),
-  pincode: z.string().regex(/^[0-9]{6}$/, 'Pincode must be 6 digits'),
-  gstNumber: z.string().optional(),
-  panNumber: z.string().optional(),
-  hallmarkLicenseNo: z.string().optional(),
-  yearsInBusiness: z.coerce.number().min(0).max(200).default(1),
-  accountHolderName: z.string().min(2, 'Bank account holder name is required'),
-  bankName: z.string().min(2, 'Bank name is required'),
-  accountNumber: z.string().min(8, 'Valid bank account number is required'),
-  ifscCode: z.string().min(6, 'Valid IFSC code is required')
-});
-
 export const productFormSchema = z.object({
   name: z.string().min(3, 'Jewellery title must be at least 3 characters'),
   category: z.string().min(1, 'Please select a jewellery category'),

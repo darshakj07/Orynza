@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import {
   IndianRupee,
-  Percent,
-  Store,
+  Gem,
   CheckSquare,
   Users,
   ShoppingBag,
@@ -21,15 +20,11 @@ interface AdminDashRes {
     totalProducts: number;
     pendingProducts: number;
     approvedProducts: number;
-    totalSellers: number;
-    pendingSellers: number;
-    approvedSellers: number;
     totalBuyers: number;
     totalOrders: number;
     pendingRefunds: number;
-    pendingPayouts: number;
+    inquiriesCount?: number;
     gmv: number;
-    platformCommissions: number;
   };
   salesByDay: Array<{ _id: string; label: string; total: number; orders: number }>;
   categoryStats: Array<{ category: string; count: number }>;
@@ -70,8 +65,8 @@ export default function AdminDashboardPage() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#C6A15B] font-semibold">Live Platform Telemetry</p>
-          <h2 className="font-serif text-3xl sm:text-4xl oz-text">Marketplace Analytics</h2>
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#C6A15B] font-semibold">Live Store Telemetry</p>
+          <h2 className="font-serif text-3xl sm:text-4xl oz-text">Maison Orynza Analytics</h2>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <Link
@@ -81,10 +76,10 @@ export default function AdminDashboardPage() {
             + Add Jewellery
           </Link>
           <Link
-            href="/admin/approvals"
+            href="/admin/orders"
             className="px-4 py-2.5 border border-[#C6A15B]/55 text-[#C6A15B] text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-[#C6A15B]/10 transition-colors"
           >
-            Pending Approvals ({stats.pendingProducts})
+            Manage Orders ({stats.totalOrders})
           </Link>
         </div>
       </div>
@@ -92,10 +87,10 @@ export default function AdminDashboardPage() {
       {/* KPI Row 1 */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {[
-          { label: 'Gross Merchandise Value', value: formatINR(stats.gmv), sub: `${stats.totalOrders} total orders`, icon: IndianRupee },
-          { label: 'Platform Commissions', value: formatINR(stats.platformCommissions), sub: `${stats.pendingPayouts} payouts pending`, icon: Percent },
-          { label: 'Verified Houses', value: `${stats.approvedSellers} / ${stats.totalSellers}`, sub: `${stats.pendingSellers} awaiting KYC`, icon: Store },
-          { label: 'Registered Buyers', value: String(stats.totalBuyers), sub: `${stats.approvedProducts} live pieces`, icon: Users }
+          { label: 'Total Store Revenue', value: formatINR(stats.gmv), sub: `${stats.totalOrders} total orders`, icon: IndianRupee },
+          { label: 'Live Jewellery Pieces', value: `${stats.approvedProducts} / ${stats.totalProducts}`, sub: `${stats.pendingProducts} awaiting review`, icon: Gem },
+          { label: 'Orders & Refunds', value: String(stats.totalOrders), sub: `${stats.pendingRefunds} pending refunds`, icon: ShoppingBag },
+          { label: 'Registered Clients', value: String(stats.totalBuyers), sub: `${stats.inquiriesCount || 0} support tickets`, icon: Users }
         ].map(k => (
           <div key={k.label} className="oz-card border oz-border p-5 flex items-start justify-between">
             <div>
@@ -112,26 +107,26 @@ export default function AdminDashboardPage() {
 
       {/* Action Queues Banner */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Link href="/admin/products" className="oz-card border oz-border hover:border-[#C6A15B] p-5 flex items-center justify-between transition-colors">
+          <div className="flex items-center gap-3">
+            <Gem className="w-5 h-5 text-[#C6A15B]" />
+            <div>
+              <p className="text-xs font-semibold oz-text">Jewellery Catalogue</p>
+              <p className="text-[11px] oz-muted">Add, restock, and manage listings</p>
+            </div>
+          </div>
+          <span className="font-serif text-3xl text-[#C6A15B]">{stats.totalProducts}</span>
+        </Link>
+
         <Link href="/admin/approvals" className="oz-card border oz-border hover:border-[#C6A15B] p-5 flex items-center justify-between transition-colors">
           <div className="flex items-center gap-3">
             <CheckSquare className="w-5 h-5 text-[#C6A15B]" />
             <div>
-              <p className="text-xs font-semibold oz-text">Pending Product Approvals</p>
-              <p className="text-[11px] oz-muted">Moderate seller-submitted jewellery</p>
+              <p className="text-xs font-semibold oz-text">Pending Reviews</p>
+              <p className="text-[11px] oz-muted">Approve queued jewellery drafts</p>
             </div>
           </div>
           <span className="font-serif text-3xl text-[#C6A15B]">{stats.pendingProducts}</span>
-        </Link>
-
-        <Link href="/admin/sellers" className="oz-card border oz-border hover:border-[#C6A15B] p-5 flex items-center justify-between transition-colors">
-          <div className="flex items-center gap-3">
-            <Store className="w-5 h-5 text-[#C6A15B]" />
-            <div>
-              <p className="text-xs font-semibold oz-text">Seller Verifications</p>
-              <p className="text-[11px] oz-muted">Approve or suspend jewellery houses</p>
-            </div>
-          </div>
-          <span className="font-serif text-3xl text-[#C6A15B]">{stats.pendingSellers}</span>
         </Link>
 
         <Link href="/admin/orders" className="oz-card border oz-border hover:border-[#C6A15B] p-5 flex items-center justify-between transition-colors">
@@ -139,7 +134,7 @@ export default function AdminDashboardPage() {
             <ShieldAlert className="w-5 h-5 text-[#C6A15B]" />
             <div>
               <p className="text-xs font-semibold oz-text">Refund Requests</p>
-              <p className="text-[11px] oz-muted">Review buyer return disputes</p>
+              <p className="text-[11px] oz-muted">Review client return requests</p>
             </div>
           </div>
           <span className="font-serif text-3xl text-[#C6A15B]">{stats.pendingRefunds}</span>
@@ -202,9 +197,8 @@ export default function AdminDashboardPage() {
               <thead className="border-b oz-border text-[10px] uppercase tracking-wider oz-muted">
                 <tr>
                   <th className="py-2.5">Order</th>
-                  <th className="py-2.5">House</th>
+                  <th className="py-2.5">Client</th>
                   <th className="py-2.5">Value</th>
-                  <th className="py-2.5">Fee</th>
                   <th className="py-2.5">Status</th>
                 </tr>
               </thead>
@@ -212,15 +206,14 @@ export default function AdminDashboardPage() {
                 {recentOrders.map(o => (
                   <tr key={o._id}>
                     <td className="py-3 text-[#C6A15B] font-medium">{o.orderNumber}</td>
-                    <td className="py-3 oz-muted">{o.sellerProfile?.businessName || 'House'}</td>
+                    <td className="py-3 oz-muted">{o.buyer?.name || 'Client'}</td>
                     <td className="py-3 font-semibold oz-text">{formatINR(o.totalPrice)}</td>
-                    <td className="py-3 text-[#C6A15B]">{formatINR(o.commissionAmount)}</td>
                     <td className="py-3 oz-text">{o.status}</td>
                   </tr>
                 ))}
                 {recentOrders.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center oz-muted">No recent orders.</td>
+                    <td colSpan={4} className="py-8 text-center oz-muted">No recent orders.</td>
                   </tr>
                 )}
               </tbody>

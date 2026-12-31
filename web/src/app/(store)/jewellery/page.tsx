@@ -5,7 +5,7 @@ import { ProductCardSkeleton } from '@/components/ui/LuxuryMotion';
 
 export const metadata: Metadata = {
   title: 'Fine Jewellery Catalogue',
-  description: 'Filter certified gold, diamond, bridal, platinum, and gemstone jewellery across India’s finest jewellery houses.'
+  description: 'Filter certified gold, diamond, bridal, platinum, and gemstone jewellery crafted exclusively for Maison Orynza.'
 };
 
 export default function JewelleryPage() {

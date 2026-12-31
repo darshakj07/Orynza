@@ -16,18 +16,18 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: {
-    default: 'Orynza — Luxury Fine Jewellery Multi-Vendor Marketplace',
+    default: 'Orynza — Luxury Fine Jewellery Maison',
     template: '%s | Orynza Fine Jewellery'
   },
   description:
-    'Discover certified 22K BIS hallmarked gold, GIA solitaire diamonds, bridal heirloom jewellery, and 950 platinum creations from India’s most trusted jewellery houses.',
+    'Discover certified 22K BIS hallmarked gold, GIA solitaire diamonds, bridal heirloom jewellery, and 950 platinum creations curated exclusively by Maison Orynza.',
   keywords: [
-    'luxury jewellery marketplace',
+    'luxury fine jewellery',
     'BIS hallmarked gold jewellery',
     'GIA certified diamond rings',
     'bridal jewellery India',
     'platinum jewellery',
-    'Orynza'
+    'Maison Orynza'
   ],
   icons: {
     icon: '/favicon.svg'
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: 'Orynza Fine Jewellery',
     title: 'Orynza — Elegance That Lasts Forever',
     description:
-      'Explore fine gold, solitaire diamonds, and heirloom bridal jewellery crafted by verified jewellery houses.',
+      'Explore fine gold, solitaire diamonds, and heirloom bridal jewellery crafted exclusively for Maison Orynza.',
     images: [{ url: '/images/jewellery/hero-jewellery.jpg', width: 1200, height: 675, alt: 'Orynza Fine Jewellery' }]
   }
 };

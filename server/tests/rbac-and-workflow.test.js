@@ -88,7 +88,7 @@ describe('Orynza Security, RBAC & Luxury Jewellery Workflow Verification', () =>
       name: 'Ops Admin',
       email: 'ops@orynza.com',
       role: 'admin',
-      permissions: ['dashboardAccess', 'productManagement', 'productModeration', 'sellerManagement'],
+      permissions: ['dashboardAccess', 'productManagement', 'productModeration', 'orderManagement'],
       isBlocked: false
     });
     mockUsers.set(ids.subadmin.toString(), {
@@ -223,7 +223,7 @@ describe('Orynza Security, RBAC & Luxury Jewellery Workflow Verification', () =>
     assert.equal(allowRes.calledNext, true);
 
     const reqDeny = { session: { user: { _id: ids.subadmin.toString() } } };
-    const denyRes = await runMiddleware(hasPermission('sellerManagement'), reqDeny, createMockRes());
+    const denyRes = await runMiddleware(hasPermission('orderManagement'), reqDeny, createMockRes());
     assert.equal(denyRes.calledNext, false);
     assert.equal(denyRes.res.statusCode, 403);
   });

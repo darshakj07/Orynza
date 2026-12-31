@@ -231,15 +231,10 @@ export function ProductDetailClient({
         {/* Right: Jewellery Details & Specifications */}
         <div className="lg:col-span-6 flex flex-col min-w-0">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2.5 sm:mb-3">
-            {product.seller && (
-              <Link
-                href={`/jewellery?seller=${product.seller.slug}`}
-                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#C6A15B] font-semibold hover:opacity-80"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                {product.seller.businessName}
-              </Link>
-            )}
+            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#C6A15B] font-semibold">
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+              Maison Orynza
+            </span>
             {product.category && (
               <span className="text-[11px] uppercase tracking-[0.18em] oz-muted">
                 · {product.category.name}

@@ -24,7 +24,7 @@ const TEMPLATES = [
     label: 'New Collection Preview',
     subject: 'Private Preview: New 22K Sovereign & Solitaire Arrivals',
     body:
-      'Dear Patron,\n\nWe are delighted to invite you to an early viewing of our newest BIS Hallmarked 22K gold and GIA certified solitaire creations from India’s most revered jewellery houses.\n\nEvery piece ships with complimentary 100% insured vault logistics and verified provenance certificates.\n\nWarm regards,\nMaison Orynza'
+      'Dear Patron,\n\nWe are delighted to invite you to an early viewing of our newest BIS Hallmarked 22K gold and GIA certified solitaire creations from Maison Orynza.\n\nEvery piece ships with complimentary 100% insured vault logistics and verified provenance certificates.\n\nWarm regards,\nMaison Orynza'
   },
   {
     label: 'Bridal Season Edition',
@@ -279,7 +279,7 @@ export default function AdminNewsletterPage() {
                   {body || 'Write your newsletter body to preview it here...'}
                 </div>
                 <div className="px-6 py-3 bg-[#F3EBDD] text-center text-[10px] text-[#665E52]">
-                  Orynza Fine Jewellery Marketplace · BIS Hallmarked &amp; GIA Certified
+                  Maison Orynza Fine Jewellery · BIS Hallmarked &amp; GIA Certified
                 </div>
               </div>
             ) : (

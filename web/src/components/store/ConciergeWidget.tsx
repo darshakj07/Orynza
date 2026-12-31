@@ -430,8 +430,7 @@ export function ConciergeWidget() {
                                 </Link>
                                 <p className="text-[10px] oz-muted truncate">
                                   {piece.metalType}
-                                  {piece.purity && piece.purity !== 'N/A' ? ` · ${piece.purity}` : ''} ·{' '}
-                                  {piece.sellerName}
+                                  {piece.purity && piece.purity !== 'N/A' ? ` · ${piece.purity}` : ''} · Maison Orynza
                                 </p>
                                 <div className="mt-1.5 flex items-center justify-between gap-2">
                                   <span className="text-xs font-semibold text-[#C6A15B]">

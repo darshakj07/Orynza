@@ -343,7 +343,7 @@ function AccountContent() {
                     <div>
                       <h3 className="font-serif text-xl oz-text">{order.productDetails?.name}</h3>
                       <p className="text-xs text-[#C6A15B]">
-                        {order.sellerProfile?.businessName || order.seller?.name || 'Orynza Atelier'} · Qty {order.quantity}
+                        Maison Orynza · Qty {order.quantity}
                       </p>
                       <p className="text-[11px] oz-muted mt-1">
                         <Truck className="w-3 h-3 inline mr-1 text-[#C6A15B]" />

@@ -124,7 +124,7 @@ export function JewelleryCard({ product }: { product: Product }) {
       <div className="p-3 sm:p-5 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-1 sm:mb-1.5">
           <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#C6A15B] font-semibold truncate">
-            {product.seller?.businessName || 'Orynza Atelier'}
+            Maison Orynza
           </span>
           {(product.avgRating || 0) > 0 && (
             <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-[11px] oz-muted shrink-0">

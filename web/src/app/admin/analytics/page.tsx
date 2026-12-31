@@ -249,26 +249,13 @@ export default function AdminAnalyticsSettingsPage() {
               className="w-full px-3.5 py-2.5 oz-input border text-xs"
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-[11px] oz-muted mb-1 font-medium">Default Commission Rate (%)</label>
-              <input
-                type="number"
-                min={0}
-                max={40}
-                value={settingsForm.defaultCommissionRate}
-                onChange={e => setSettingsForm({ ...settingsForm, defaultCommissionRate: Number(e.target.value) })}
-                className="w-full px-3.5 py-2.5 oz-input border text-xs"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] oz-muted mb-1 font-medium">Concierge Email</label>
-              <input
-                value={settingsForm.supportEmail}
-                onChange={e => setSettingsForm({ ...settingsForm, supportEmail: e.target.value })}
-                className="w-full px-3.5 py-2.5 oz-input border text-xs"
-              />
-            </div>
+          <div>
+            <label className="block text-[11px] oz-muted mb-1 font-medium">Concierge Email</label>
+            <input
+              value={settingsForm.supportEmail}
+              onChange={e => setSettingsForm({ ...settingsForm, supportEmail: e.target.value })}
+              className="w-full px-3.5 py-2.5 oz-input border text-xs"
+            />
           </div>
           <button type="submit" className="px-6 py-3 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-xs font-semibold uppercase tracking-[0.2em]">
             Save Platform Settings

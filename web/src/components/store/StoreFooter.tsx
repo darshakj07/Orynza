@@ -12,7 +12,7 @@ export function StoreFooter() {
             { icon: ShieldCheck, title: 'BIS Hallmarked Gold', sub: 'HUID purity verified' },
             { icon: Award, title: 'GIA & IGI Certified', sub: 'Graded natural diamonds' },
             { icon: Truck, title: 'Insured Vault Transit', sub: 'Tamper-proof delivery' },
-            { icon: Lock, title: 'Verified Houses Only', sub: 'Vetted master jewellers' }
+            { icon: Lock, title: 'Direct From Maison', sub: 'Curated by master jewellers' }
           ].map(item => (
             <div key={item.title} className="flex items-start gap-2.5 sm:gap-3">
               <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#C6A15B] shrink-0 mt-0.5" />
@@ -32,8 +32,8 @@ export function StoreFooter() {
         <div className="col-span-2 lg:col-span-1">
           <BrandLogo variant="auto" />
           <p className="text-xs oz-muted leading-relaxed mt-4 sm:mt-5 max-w-sm">
-            Orynza curates certified fine and high jewellery from India&apos;s most respected
-            independent jewellery houses — uniting heritage karigari with transparent provenance.
+            Maison Orynza crafts and curates certified fine and high jewellery — uniting heritage
+            karigari with transparent gemological provenance.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export function StoreFooter() {
 
       <div className="border-t oz-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] oz-muted text-center sm:text-left">
-          <span>© {new Date().getFullYear()} Orynza Fine Jewellery Marketplace. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Maison Orynza Fine Jewellery. All rights reserved.</span>
           <span>BIS Hallmarked · GIA / IGI Verified Provenance</span>
         </div>
       </div>

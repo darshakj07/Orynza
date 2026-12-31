@@ -134,7 +134,7 @@ export function ProductModerationTable({ defaultStatus = 'Pending' }: { defaultS
                     {p.approvalStatus}
                   </span>
                   <span className="text-[#C6A15B] uppercase tracking-widest text-[10px] font-semibold">
-                    {p.seller?.businessName || 'Seller'} · {p.category?.name}
+                    {typeof p.createdBy === 'object' && p.createdBy?.name ? p.createdBy.name : 'Maison Orynza'} · {p.category?.name}
                   </span>
                 </div>
                 <h3 className="font-serif text-xl oz-text">{p.name}</h3>

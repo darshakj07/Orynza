@@ -183,7 +183,7 @@ export default function CartPage() {
           <ShoppingBag className="w-10 h-10 text-[#C6A15B]/75 mx-auto mb-4" />
           <h2 className="font-serif text-2xl oz-text mb-2">Your Shopping Bag is Empty</h2>
           <p className="text-xs oz-muted mb-7 max-w-md mx-auto">
-            Explore certified 22K gold, GIA solitaire diamonds, and heirloom bridal creations crafted by verified houses.
+            Explore certified 22K gold, GIA solitaire diamonds, and heirloom bridal creations crafted exclusively by Maison Orynza.
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
             <Link
@@ -253,7 +253,7 @@ export default function CartPage() {
 
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] uppercase tracking-[0.18em] text-[#C6A15B] font-semibold truncate">
-                      {p.seller?.businessName || 'Verified House'}
+                      Maison Orynza
                     </p>
                     <Link href={`/products/${p.slug || p._id}`}>
                       <h3 className="font-serif text-lg sm:text-xl oz-text hover:text-[#C6A15B] transition-colors leading-snug">

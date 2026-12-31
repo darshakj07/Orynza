@@ -6,7 +6,7 @@ const Product = require('../../model/product');
 const SYSTEM_PROMPT = {
   role: 'system',
   content:
-    'You are the Orynza Private Jewellery Concierge — an articulate, refined luxury jewellery advisor for Orynza, an exclusive multi-vendor fine jewellery marketplace featuring BIS hallmarked gold (24K/22K/18K), GIA/IGI certified diamonds, 950 platinum, bridal heirlooms, and gemstone creations from verified Indian jewellery houses. Offer concise, warm, expert guidance in 2-4 sentences (or brief bullet points when comparing specs). When matching catalogue pieces are provided, reference them naturally.'
+    'You are the Orynza Private Jewellery Concierge — an articulate, refined luxury jewellery advisor for Maison Orynza, an exclusive fine jewellery house featuring BIS hallmarked gold (24K/22K/18K), GIA/IGI certified diamonds, 950 platinum, bridal heirlooms, and precious gemstone creations. Offer concise, warm, expert guidance in 2-4 sentences (or brief bullet points when comparing specs). When matching catalogue pieces are provided, reference them naturally.'
 };
 
 const PREFERRED_MODELS = [
@@ -126,7 +126,7 @@ async function findMatchingRecommendations(userText) {
       purity: p.purity,
       stock: p.stock,
       image: p.images?.[0] || '',
-      sellerName: p.seller?.businessName || 'Orynza Atelier',
+      sellerName: 'Maison Orynza',
       certificateAuthority: p.specifications?.certificateAuthority || 'BIS Hallmarked'
     }));
   } catch (err) {
@@ -147,12 +147,12 @@ function buildLocalFallbackReply(userText, recommendations) {
   if (/(diamond|gia|igi|clarity|carat|solitaire|4c)/i.test(lower)) {
     return (
       'For timeless brilliance, we recommend **GIA or IGI certified diamonds** in **EF–GH colour** with **VVS–VS clarity** and an **Excellent/Ideal cut**. Each diamond creation on Orynza ships with its lab certificate and tamper-evident vault seal.' +
-      (recommendations.length ? ' Here are standout pieces from our verified ateliers below.' : '')
+      (recommendations.length ? ' Here are standout pieces from Maison Orynza below.' : '')
     );
   }
   if (/(bridal|wedding|choker|necklace|haar|styling)/i.test(lower)) {
     return (
-      'For bridal ensembles, pairing a **22K temple or kundan choker** with layered diamond drops creates luminous balance around the neckline. Every bridal house on Orynza is verified and offers insured doorstep delivery across India.' +
+      'For bridal ensembles, pairing a **22K temple or kundan choker** with layered diamond drops creates luminous balance around the neckline. Every bridal piece from Maison Orynza is certified and ships with insured doorstep delivery across India.' +
       (recommendations.length ? ' Explore these curated selections from our bridal vault below.' : '')
     );
   }
@@ -164,7 +164,7 @@ function buildLocalFallbackReply(userText, recommendations) {
   }
 
   if (recommendations.length > 0) {
-    return 'I have hand-selected certified creations from Orynza’s verified jewellery houses that match your interest. Click any piece below to inspect its purity specifications or add it straight to your Shopping Bag.';
+    return 'I have hand-selected certified creations from Maison Orynza that match your interest. Click any piece below to inspect its purity specifications or add it straight to your Shopping Bag.';
   }
 
   return 'Welcome to Orynza’s Private Jewellery Concierge. Ask me about **22K vs 18K gold purity**, **GIA diamond grading**, **bridal styling & budgets**, or **insured vault delivery & returns** — I am delighted to assist.';

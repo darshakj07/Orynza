@@ -22,7 +22,6 @@ const CATEGORIES = [
   'Jewellery & Purity',
   'Returns & Refunds',
   'Payment & Billing',
-  'Seller Inquiry',
   'General'
 ] as const;
 
@@ -115,7 +114,7 @@ export default function ContactSupportPage() {
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl oz-text">Contact &amp; Support Tickets</h1>
           <p className="text-xs oz-muted mt-2 max-w-2xl">
-            Need help with an insured jewellery delivery, BIS/GIA certification, return request, or seller inquiry?
+            Need help with an insured jewellery delivery, BIS/GIA certification, return request, or bridal consultation?
             Raise a support ticket below and our Client Care team will resolve it promptly.
           </p>
         </div>

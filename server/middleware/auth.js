@@ -5,15 +5,13 @@ const ALL_PERMISSIONS = [
   'dashboardAccess',
   'productManagement',
   'productModeration',
-  'sellerManagement',
   'orderManagement',
   'customerSupport',
   'refundManagement',
   'reportsAnalytics',
   'contentManagement',
   'categoryManagement',
-  'userManagement',
-  'payoutManagement'
+  'userManagement'
 ];
 
 // Normalize legacy 'user' role to 'buyer'

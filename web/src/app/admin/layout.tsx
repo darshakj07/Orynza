@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
-  Store,
   CheckSquare,
   Gem,
   PlusCircle,
@@ -38,15 +37,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const can = (p: string) => isSuper || user.permissions.includes(p);
 
   const navItems: NavItem[] = [
-    ...(can('dashboardAccess') ? [{ href: '/admin/dashboard', label: 'Platform Overview', icon: LayoutDashboard }] : []),
+    ...(can('dashboardAccess') ? [{ href: '/admin/dashboard', label: 'Store Overview', icon: LayoutDashboard }] : []),
     ...(can('productManagement') ? [{ href: '/admin/products/new', label: 'Add Jewellery', icon: PlusCircle }] : []),
     ...(can('productModeration') || can('productManagement')
       ? [{ href: '/admin/products', label: 'All Listings', icon: Gem }]
       : []),
-    ...(can('productModeration') ? [{ href: '/admin/approvals', label: 'Approval Queue', icon: CheckSquare }] : []),
-    ...(can('sellerManagement') ? [{ href: '/admin/sellers', label: 'Jewellery Houses', icon: Store }] : []),
-    ...(can('orderManagement') || can('refundManagement') || can('payoutManagement')
-      ? [{ href: '/admin/orders', label: 'Orders & Payouts', icon: ShoppingBag }]
+    ...(can('productModeration') ? [{ href: '/admin/approvals', label: 'Review Queue', icon: CheckSquare }] : []),
+    ...(can('orderManagement') || can('refundManagement')
+      ? [{ href: '/admin/orders', label: 'Orders & Refunds', icon: ShoppingBag }]
       : []),
     ...(can('customerSupport') ? [{ href: '/admin/support', label: 'Support Tickets', icon: LifeBuoy }] : []),
     ...(can('contentManagement') ? [{ href: '/admin/newsletter', label: 'Newsletter', icon: Mail }] : []),
@@ -58,7 +56,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <DashboardShell
-      portalTitle="Orynza Governance Console"
+      portalTitle="Maison Orynza Admin Console"
       portalBadge={isSuper ? 'Super Admin' : 'Operations Admin'}
       navItems={navItems}
     >

@@ -10,7 +10,6 @@ import {
   Award,
   Sparkles,
   Gem,
-  MapPin,
   CheckCircle2,
   Quote
 } from 'lucide-react';
@@ -18,7 +17,7 @@ import { apiFetch, getAssetUrl } from '@/lib/api';
 import { useAuth } from '@/components/providers/AppProviders';
 import { JewelleryCard } from '@/components/store/JewelleryCard';
 import { FadeUp, ProductCardSkeleton } from '@/components/ui/LuxuryMotion';
-import type { Product, Category, SellerSummary } from '@/types';
+import type { Product, Category } from '@/types';
 
 const SIGNATURE_COLLECTIONS = [
   {
@@ -54,14 +53,14 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'We curated my entire bridal trousseau from Aurelia Atelier on Orynza. Knowing every gram of 22K gold carried verified HUID hallmarking gave our family complete peace of mind.',
+      'We curated my entire bridal trousseau directly from Maison Orynza. Knowing every gram of 22K gold carried verified HUID hallmarking gave our family complete peace of mind.',
     author: 'Kavya & Siddharth Rao',
     city: 'Bengaluru',
     piece: 'Maharani 22K Bridal Choker'
   },
   {
     quote:
-      'Rarely do you find a multi-vendor jewellery marketplace this disciplined. Every seller house feels genuinely vetted and the concierge response was effortless.',
+      'Rarely do you find a fine jewellery maison this disciplined. Every creation feels heirloom-grade and the private concierge response was effortless.',
     author: 'Dr. Rohini Deshmukh',
     city: 'Mumbai',
     piece: 'Riviera Diamond Tennis Bracelet'
@@ -71,13 +70,11 @@ const TESTIMONIALS = [
 interface HomeClientProps {
   initialProducts: Product[];
   initialCategories: Category[];
-  initialHouses: SellerSummary[];
 }
 
 export function HomeClient({
   initialProducts,
-  initialCategories,
-  initialHouses
+  initialCategories
 }: HomeClientProps) {
   const { notify } = useAuth();
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -96,15 +93,8 @@ export function HomeClient({
         : undefined
   });
 
-  const { data: housesData } = useQuery({
-    queryKey: ['home-houses'],
-    queryFn: () => apiFetch<{ success: boolean; houses: SellerSummary[] }>('/products/houses'),
-    initialData: initialHouses.length > 0 ? { success: true, houses: initialHouses } : undefined
-  });
-
   const products = marketData?.products || [];
   const categories = marketData?.categories || initialCategories || [];
-  const houses = housesData?.houses || [];
 
   const bestsellers = products.filter(p => p.isBestseller).slice(0, 4);
   const displayBestsellers = bestsellers.length > 0 ? bestsellers : products.slice(0, 4);
@@ -174,8 +164,8 @@ export function HomeClient({
                 className="text-sm sm:text-base text-[#E8D8B5]/90 leading-relaxed max-w-lg mb-8 sm:mb-10 font-light"
               >
                 Discover exceptional jewellery crafted for life&apos;s most precious moments.
-                Every creation is hallmarked, independently certified, and sourced directly from
-                India&apos;s finest verified jewellery houses.
+                Every creation is BIS hallmarked, independently certified, and curated exclusively
+                by Maison Orynza.
               </motion.p>
 
               <motion.div
@@ -347,87 +337,8 @@ export function HomeClient({
         )}
       </section>
 
-      {/* ================= 6. FEATURED SELLERS & JEWELLERY HOUSES ================= */}
-      <section className="oz-card-alt py-14 sm:py-20 lg:py-24 border-y oz-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeUp className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
-            <div className="max-w-xl">
-              <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.3em] text-[#C6A15B] font-semibold mb-1.5 sm:mb-2">
-                Verified Maisons
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl oz-text font-normal">
-                Featured Jewellery Houses
-              </h2>
-              <p className="text-xs sm:text-sm oz-muted mt-3 leading-relaxed">
-                Every house on Orynza undergoes strict KYC, BIS hallmark license inspection, and
-                individual product curation before their pieces appear in our catalogue.
-              </p>
-            </div>
-            <Link
-              href="/jewellery"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#C6A15B] text-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#111111] text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors self-start"
-            >
-              Explore Full Vault <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </FadeUp>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
-            {houses.map((house, i) => (
-              <FadeUp key={house._id} delay={i * 0.1}>
-                <div className="oz-card border oz-border p-5 sm:p-8 flex flex-col h-full">
-                  <div className="flex items-start justify-between gap-3 mb-3 sm:mb-4">
-                    <div className="min-w-0">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#C6A15B] font-semibold mb-1.5 sm:mb-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
-                        Verified Jewellery House
-                      </span>
-                      <h3 className="font-serif text-2xl sm:text-3xl oz-text leading-snug">
-                        {house.businessName}
-                      </h3>
-                    </div>
-                    {house.yearsInBusiness ? (
-                      <span className="px-2.5 sm:px-3 py-1 border border-[#C6A15B]/45 text-[10px] uppercase tracking-[0.14em] oz-muted shrink-0">
-                        {house.yearsInBusiness}+ Yrs
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <p className="text-xs text-[#C6A15B] italic mb-2.5 sm:mb-3">{house.tagline}</p>
-                  <p className="text-xs oz-muted leading-relaxed mb-5 sm:mb-6 flex-1">
-                    {house.description}
-                  </p>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 sm:pt-5 border-t oz-border">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] oz-muted">
-                      {house.businessAddress?.city && (
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
-                          {house.businessAddress.city}, {house.businessAddress.state}
-                        </span>
-                      )}
-                      {house.hallmarkLicenseNo && (
-                        <span className="inline-flex items-center gap-1">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
-                          {house.hallmarkLicenseNo}
-                        </span>
-                      )}
-                    </div>
-                    <Link
-                      href={`/jewellery?seller=${house.slug}`}
-                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#C6A15B] hover:opacity-80 font-semibold"
-                    >
-                      View Atelier ({house.productCount || 0}) <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= 7. CRAFTSMANSHIP & AUTHENTICITY STORY ================= */}
-      <section id="our-story" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
+      {/* ================= 6. CRAFTSMANSHIP & AUTHENTICITY STORY ================= */}
+      <section id="our-story" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28 border-t oz-border">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <FadeUp className="lg:col-span-6">
             <div className="relative aspect-[4/3] oz-card-alt border border-[#C6A15B]/45 p-2.5 sm:p-3">
@@ -448,16 +359,16 @@ export function HomeClient({
               Uncompromising Craftsmanship &amp; Verified Provenance
             </h2>
             <p className="text-sm oz-muted leading-relaxed mb-6 sm:mb-8">
-              Unlike general e-commerce marketplaces, Orynza exists solely for fine jewellery.
-              Administrators never compete with sellers — our sole mandate is strict gemological
-              moderation, transparent pricing, and insured white-glove delivery.
+              Maison Orynza is dedicated exclusively to certified fine jewellery — uniting heritage
+              karigari with strict gemological inspection, transparent pricing, and insured
+              white-glove vault delivery across India.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
               {[
                 { icon: ShieldCheck, title: 'BIS HUID Hallmarking', desc: 'Laser-etched 6-digit purity certification on gold.' },
                 { icon: Gem, title: 'GIA & IGI Grading', desc: 'Independent 4Cs laboratory dossiers on natural diamonds.' },
-                { icon: Award, title: 'Curated Moderation', desc: 'Every seller listing is manually reviewed before launch.' },
+                { icon: Award, title: 'Master Curation', desc: 'Every piece is individually inspected by our gemologists before release.' },
                 { icon: Sparkles, title: '15-Day Assured Returns', desc: 'Tamper-evident insured return transit & full transparency.' }
               ].map(f => (
                 <div key={f.title} className="p-4 oz-card border oz-border">
@@ -515,7 +426,7 @@ export function HomeClient({
           </h2>
           <p className="text-xs sm:text-sm oz-muted max-w-lg mx-auto mb-7 sm:mb-8 leading-relaxed">
             Be the first to view limited-edition bridal releases, rare gemstone acquisitions, and
-            curated exhibitions from Orynza partner houses.
+            private exhibitions from Maison Orynza.
           </p>
 
           {subscribed ? (

@@ -7,7 +7,7 @@ import { SlidersHorizontal, Search, X, ChevronLeft, ChevronRight } from 'lucide-
 import { apiFetch, JEWELLERY_METALS, JEWELLERY_PURITIES } from '@/lib/api';
 import { JewelleryCard } from '@/components/store/JewelleryCard';
 import { ProductCardSkeleton } from '@/components/ui/LuxuryMotion';
-import type { Product, Category, SellerSummary } from '@/types';
+import type { Product, Category } from '@/types';
 
 interface CatalogueViewProps {
   initialCategorySlug?: string;
@@ -18,14 +18,13 @@ interface CatalogueViewProps {
 export function CatalogueView({
   initialCategorySlug = '',
   heading = 'Fine Jewellery Collection',
-  subheading = 'Every creation is individually moderated, hallmarked, and certified.'
+  subheading = 'Every creation is individually inspected, BIS hallmarked, and certified by Maison Orynza.'
 }: CatalogueViewProps) {
   const searchParams = useSearchParams();
   const [q, setQ] = useState(searchParams.get('q') || '');
   const [cat, setCat] = useState(initialCategorySlug || searchParams.get('cat') || '');
   const [metalType, setMetalType] = useState(searchParams.get('metalType') || '');
   const [purity, setPurity] = useState(searchParams.get('purity') || '');
-  const [seller, setSeller] = useState(searchParams.get('seller') || '');
   const [min, setMin] = useState(searchParams.get('min') || '');
   const [max, setMax] = useState(searchParams.get('max') || '');
   const [sort, setSort] = useState(searchParams.get('sort') || 'newest');
@@ -42,7 +41,6 @@ export function CatalogueView({
       cat,
       metalType,
       purity,
-      seller,
       min,
       max,
       sort,
@@ -58,14 +56,12 @@ export function CatalogueView({
         success: boolean;
         products: Product[];
         categories: Category[];
-        sellers: SellerSummary[];
         pagination: { page: number; pages: number; total: number };
       }>(`/products/marketplace?${queryString}`)
   });
 
   const products = data?.products || [];
   const categories = data?.categories || [];
-  const sellers = data?.sellers || [];
   const pagination = data?.pagination || { page: 1, pages: 1, total: 0 };
 
   const activeCategoryObj = categories.find(
@@ -77,7 +73,6 @@ export function CatalogueView({
     if (!initialCategorySlug) setCat('');
     setMetalType('');
     setPurity('');
-    setSeller('');
     setMin('');
     setMax('');
     setSort('newest');
@@ -85,7 +80,7 @@ export function CatalogueView({
   };
 
   const hasFilters = Boolean(
-    q || (!initialCategorySlug && cat) || metalType || purity || seller || min || max
+    q || (!initialCategorySlug && cat) || metalType || purity || min || max
   );
 
   const FilterControls = (
@@ -186,28 +181,6 @@ export function CatalogueView({
           {JEWELLERY_PURITIES.filter(p => p !== 'N/A').map(p => (
             <option key={p} value={p}>
               {p}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Jewellery House / Seller */}
-      <div>
-        <label className="block text-[10.5px] uppercase tracking-[0.2em] oz-muted font-semibold mb-2">
-          Jewellery House
-        </label>
-        <select
-          value={seller}
-          onChange={e => {
-            setSeller(e.target.value);
-            setPage(1);
-          }}
-          className="w-full px-3 py-2.5 oz-input border text-xs"
-        >
-          <option value="">All Verified Houses</option>
-          {sellers.map(s => (
-            <option key={s._id} value={s.slug}>
-              {s.businessName}
             </option>
           ))}
         </select>
