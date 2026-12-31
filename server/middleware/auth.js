@@ -3,8 +3,9 @@ const Seller = require('../model/seller');
 
 const ALL_PERMISSIONS = [
   'dashboardAccess',
-  'sellerManagement',
+  'productManagement',
   'productModeration',
+  'sellerManagement',
   'orderManagement',
   'customerSupport',
   'refundManagement',
@@ -210,6 +211,35 @@ function hasPermission(permission) {
   };
 }
 
+function hasAnyPermission(permissions = []) {
+  return async (req, res, next) => {
+    try {
+      const user = await loadFreshUser(req);
+      if (!user) {
+        return res.status(401).json({ success: false, message: 'Authentication required' });
+      }
+      if (user.role === 'superadmin') {
+        req.user = user;
+        return next();
+      }
+      if (user.role === 'admin' || user.role === 'subadmin') {
+        const userPerms = Array.isArray(user.permissions) ? user.permissions : [];
+        if (permissions.some(p => userPerms.includes(p))) {
+          req.user = user;
+          return next();
+        }
+      }
+      return res.status(403).json({
+        success: false,
+        message: `Access denied. Missing required permission: ${permissions.join(' or ')}`
+      });
+    } catch (err) {
+      console.error('Permission check error:', err);
+      return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
+  };
+}
+
 // Backward-compatible aliases
 const isAdmin = isSuperAdmin;
 const isAnyAdmin = isAnyStaff;
@@ -226,6 +256,7 @@ module.exports = {
   isSuperAdmin,
   isAnyStaff,
   hasPermission,
+  hasAnyPermission,
   isAdmin,
   isAnyAdmin
 };

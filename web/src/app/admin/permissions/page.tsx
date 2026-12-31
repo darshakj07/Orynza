@@ -23,7 +23,7 @@ export default function AdminPermissionsPage() {
     phone: '',
     password: '',
     role: 'subadmin' as 'admin' | 'subadmin',
-    permissions: ['dashboardAccess', 'productModeration']
+    permissions: ['dashboardAccess', 'productManagement', 'productModeration']
   });
 
   const { data, isLoading, refetch } = useQuery({
@@ -59,7 +59,7 @@ export default function AdminPermissionsPage() {
           phone: '',
           password: '',
           role: 'subadmin',
-          permissions: ['dashboardAccess', 'productModeration']
+          permissions: ['dashboardAccess', 'productManagement', 'productModeration']
         });
         refetch();
       }
@@ -153,7 +153,7 @@ export default function AdminPermissionsPage() {
                 </div>
                 {member.role === 'superadmin' && (
                   <span className="inline-flex items-center gap-1.5 text-xs text-[#C6A15B] font-medium">
-                    <ShieldCheck className="w-4 h-4" /> Full Platform Authority (Except Product Creation)
+                    <ShieldCheck className="w-4 h-4" /> Full Platform Authority (Including Product Management)
                   </span>
                 )}
               </div>

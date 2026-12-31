@@ -5,9 +5,13 @@ const nodemailer = require('nodemailer');
 const {
   ALL_PERMISSIONS,
   hasPermission,
+  hasAnyPermission,
   isSuperAdmin,
-  isAnyStaff
+  isAnyStaff,
+  invalidateUserCache
 } = require('../../middleware/auth');
+const upload = require('../../middleware/upload');
+const productSchema = require('../../validations/productValidation');
 const Product = require('../../model/product');
 const User = require('../../model/user');
 const Seller = require('../../model/seller');
@@ -42,15 +46,185 @@ function getMailTransporter() {
   });
 }
 
-// =========================================================================
-// HARD SECURITY LOCK: Super Admin, Admin, and Sub-Admin CANNOT create products
-// =========================================================================
-router.post('/products', isAnyStaff, (req, res) => {
-  return res.status(403).json({
-    success: false,
-    message:
-      'Forbidden: Super Admin, Admin, and Sub-Admin accounts are strictly prohibited from creating or listing products. Only verified sellers can create products.'
+function handleProductUpload(req, res, next) {
+  upload.array('images', 6)(req, res, err => {
+    if (err) {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    next();
   });
+}
+
+function parseSpecifications(raw) {
+  if (!raw) return {};
+  if (typeof raw === 'object') return raw;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return {};
+  }
+}
+
+// =========================================================================
+// ADMIN & PERMITTED SUB-ADMIN PRODUCT CREATION & UPDATES
+// Super Admin always allowed; Admin & Sub-Admin require 'productManagement'
+// =========================================================================
+router.post('/products', hasPermission('productManagement'), handleProductUpload, async (req, res) => {
+  try {
+    const specs = parseSpecifications(req.body.specifications);
+    const bodyForValidation = {
+      name: req.body.name,
+      price: Number(req.body.price),
+      compareAtPrice: req.body.compareAtPrice ? Number(req.body.compareAtPrice) : 0,
+      description: req.body.description || '',
+      stock: parseInt(req.body.stock, 10),
+      category: req.body.category,
+      metalType: req.body.metalType || 'Gold',
+      purity: req.body.purity || '22K',
+      metalWeightGrams: req.body.metalWeightGrams ? Number(req.body.metalWeightGrams) : 0,
+      sku: req.body.sku || '',
+      shippingDays: req.body.shippingDays ? parseInt(req.body.shippingDays, 10) : 5,
+      returnPolicyDays: req.body.returnPolicyDays ? parseInt(req.body.returnPolicyDays, 10) : 15,
+      specifications: specs
+    };
+
+    const { error } = productSchema.validate(bodyForValidation);
+    if (error) {
+      return res.status(400).json({ success: false, message: error.details[0].message });
+    }
+
+    const categoryExists = await Category.findById(req.body.category);
+    if (!categoryExists || categoryExists.isActive === false) {
+      return res.status(400).json({ success: false, message: 'Please select a valid active jewellery category.' });
+    }
+
+    const uploadedImages = (req.files || []).map(f => `/uploads/${f.filename}`);
+    let urlImages = [];
+    if (req.body.imageUrls) {
+      urlImages = Array.isArray(req.body.imageUrls)
+        ? req.body.imageUrls
+        : String(req.body.imageUrls)
+            .split(',')
+            .map(s => s.trim())
+            .filter(Boolean);
+    }
+    const finalImages = [...uploadedImages, ...urlImages].slice(0, 6);
+
+    const requestedStatus = ['Approved', 'Pending'].includes(req.body.approvalStatus)
+      ? req.body.approvalStatus
+      : 'Approved';
+
+    const created = await Product.create({
+      name: bodyForValidation.name.trim(),
+      slug: `${slugify(bodyForValidation.name)}-${Math.floor(1000 + Math.random() * 9000)}`,
+      sku: bodyForValidation.sku.trim() || `ORZ-${Date.now().toString().slice(-6)}`,
+      price: bodyForValidation.price,
+      compareAtPrice: bodyForValidation.compareAtPrice,
+      description: bodyForValidation.description,
+      stock: bodyForValidation.stock,
+      category: categoryExists._id,
+      metalType: bodyForValidation.metalType,
+      purity: bodyForValidation.purity,
+      metalWeightGrams: bodyForValidation.metalWeightGrams,
+      shippingDays: bodyForValidation.shippingDays,
+      returnPolicyDays: bodyForValidation.returnPolicyDays,
+      specifications: {
+        diamondWeightCarat: Number(specs.diamondWeightCarat) || 0,
+        diamondClarity: specs.diamondClarity || '',
+        diamondColor: specs.diamondColor || '',
+        diamondCut: specs.diamondCut || '',
+        gemstoneType: specs.gemstoneType || '',
+        gemstoneWeightCarat: Number(specs.gemstoneWeightCarat) || 0,
+        ringSize: specs.ringSize || '',
+        chainLength: specs.chainLength || '',
+        bangleSize: specs.bangleSize || '',
+        hallmarkNumber: specs.hallmarkNumber || '',
+        certificateAuthority: specs.certificateAuthority || 'BIS Hallmarked',
+        certificateNumber: specs.certificateNumber || '',
+        makingCharges: Number(specs.makingCharges) || 0,
+        occasion: specs.occasion || ''
+      },
+      images: finalImages,
+      createdBy: req.user._id,
+      seller: null,
+      approvalStatus: requestedStatus,
+      moderatedBy: requestedStatus === 'Approved' ? req.user._id : null,
+      moderatedAt: requestedStatus === 'Approved' ? new Date() : null,
+      isFeatured: req.body.isFeatured === true || req.body.isFeatured === 'true',
+      isBestseller: req.body.isBestseller === true || req.body.isBestseller === 'true'
+    });
+
+    await recordAudit({
+      req,
+      action: 'Created Jewellery Product',
+      module: 'products',
+      targetType: 'Product',
+      targetId: created._id,
+      details: `${created.name} (${requestedStatus})`
+    });
+
+    const populated = await Product.findById(created._id)
+      .populate('category', 'name slug')
+      .populate('createdBy', 'name email role');
+
+    res.status(201).json({
+      success: true,
+      message:
+        requestedStatus === 'Approved'
+          ? 'Jewellery piece published to the Orynza catalogue!'
+          : 'Jewellery piece saved as Pending review.',
+      product: populated
+    });
+  } catch (err) {
+    console.error('Admin create product error:', err);
+    res.status(500).json({ success: false, message: 'Failed to create jewellery listing.' });
+  }
+});
+
+router.put('/products/:id', hasPermission('productManagement'), handleProductUpload, async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ success: false, message: 'Product not found.' });
+    }
+
+    const specs = req.body.specifications ? parseSpecifications(req.body.specifications) : product.specifications;
+    const updateData = {
+      name: req.body.name !== undefined ? String(req.body.name).trim() : product.name,
+      price: req.body.price !== undefined ? Number(req.body.price) : product.price,
+      compareAtPrice: req.body.compareAtPrice !== undefined ? Number(req.body.compareAtPrice) : product.compareAtPrice,
+      description: req.body.description !== undefined ? req.body.description : product.description,
+      stock: req.body.stock !== undefined ? Math.max(0, parseInt(req.body.stock, 10) || 0) : product.stock,
+      category: req.body.category || product.category,
+      metalType: req.body.metalType || product.metalType,
+      purity: req.body.purity || product.purity,
+      metalWeightGrams: req.body.metalWeightGrams !== undefined ? Number(req.body.metalWeightGrams) : product.metalWeightGrams,
+      specifications: specs
+    };
+
+    if (req.files && req.files.length > 0) {
+      updateData.images = req.files.map(f => `/uploads/${f.filename}`);
+    }
+
+    const updated = await Product.findByIdAndUpdate(product._id, updateData, { returnDocument: 'after' })
+      .populate('category', 'name slug')
+      .populate('seller', 'businessName slug')
+      .populate('createdBy', 'name email role');
+
+    await recordAudit({
+      req,
+      action: 'Updated Product',
+      module: 'products',
+      targetType: 'Product',
+      targetId: product._id,
+      details: `${updated.name} (Stock: ${updated.stock}, Price: ₹${updated.price})`
+    });
+
+    res.json({ success: true, message: 'Jewellery product updated.', product: updated });
+  } catch (err) {
+    console.error('Admin update product error:', err);
+    res.status(500).json({ success: false, message: 'Failed to update product.' });
+  }
 });
 
 // ================= PLATFORM ANALYTICS DASHBOARD =================
@@ -242,6 +416,7 @@ router.put('/staff/:id/permissions', isSuperAdmin, async (req, res) => {
       target.permissions = permissions.filter(p => ALL_PERMISSIONS.includes(p));
     }
     await target.save();
+    invalidateUserCache(target._id);
 
     await recordAudit({
       req,
@@ -338,8 +513,8 @@ router.post('/sellers/:id/verify', hasPermission('sellerManagement'), async (req
   }
 });
 
-// ================= PRODUCT MODERATION & APPROVAL WORKFLOW =================
-router.get('/products', hasPermission('productModeration'), async (req, res) => {
+// ================= PRODUCT MODERATION & MANAGEMENT WORKFLOW =================
+router.get('/products', hasAnyPermission(['productModeration', 'productManagement']), async (req, res) => {
   try {
     const filter = {};
     if (req.query.status && req.query.status !== 'All') {
@@ -400,7 +575,7 @@ router.post('/products/:id/moderate', hasPermission('productModeration'), async 
   }
 });
 
-router.delete('/products/:id', hasPermission('productModeration'), async (req, res) => {
+router.delete('/products/:id', hasAnyPermission(['productModeration', 'productManagement']), async (req, res) => {
   try {
     const target = await Product.findByIdAndDelete(req.params.id);
     if (!target) return res.status(404).json({ success: false, message: 'Product not found.' });
@@ -433,6 +608,67 @@ router.get('/orders', hasPermission('orderManagement'), async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ success: false, message: 'Failed to load orders' });
+  }
+});
+
+router.patch('/orders/:id/status', hasPermission('orderManagement'), async (req, res) => {
+  try {
+    const { status, paymentStatus, trackingNumber, carrier } = req.body;
+    const validStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
+    if (status && !validStatuses.includes(status)) {
+      return res.status(400).json({ success: false, message: 'Invalid order status.' });
+    }
+
+    const order = await Order.findById(req.params.id);
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found.' });
+
+    if (status === 'Cancelled' && order.status !== 'Cancelled' && order.product && order.quantity > 0) {
+      await Product.findByIdAndUpdate(order.product, { $inc: { stock: order.quantity } });
+    }
+
+    if (status) {
+      order.status = status;
+      if (status === 'Shipped' && !order.shipping?.shippedAt) {
+        order.shipping = { ...(order.shipping || {}), shippedAt: new Date() };
+      }
+      if (status === 'Delivered') {
+        order.shipping = { ...(order.shipping || {}), deliveredAt: new Date() };
+        order.paymentStatus = 'Completed';
+      }
+    }
+    if (paymentStatus && ['Pending', 'Completed', 'Failed', 'Refunded'].includes(paymentStatus)) {
+      order.paymentStatus = paymentStatus;
+    }
+    if (trackingNumber !== undefined) {
+      order.shipping = { ...(order.shipping || {}), trackingNumber: String(trackingNumber).trim() };
+    }
+    if (carrier !== undefined) {
+      order.shipping = { ...(order.shipping || {}), carrier: String(carrier).trim() };
+    }
+
+    await order.save();
+
+    await createNotification({
+      userId: order.buyer,
+      title: `Order ${order.orderNumber} Updated`,
+      message: `Your jewellery order status is now ${order.status}${trackingNumber ? ` (Tracking: ${trackingNumber})` : ''}.`,
+      type: 'order',
+      link: '/account?tab=orders'
+    });
+
+    await recordAudit({
+      req,
+      action: `Order ${order.status}`,
+      module: 'orders',
+      targetType: 'Order',
+      targetId: order._id,
+      details: `${order.orderNumber} -> ${order.status} (${order.paymentStatus})`
+    });
+
+    res.json({ success: true, message: `Order updated to ${order.status}.`, order });
+  } catch (err) {
+    console.error('Admin order update error:', err);
+    res.status(500).json({ success: false, message: 'Failed to update order status.' });
   }
 });
 
@@ -559,6 +795,7 @@ router.post('/users/:id/block', hasPermission('userManagement'), async (req, res
     target.isBlocked = true;
     target.blockReason = req.body.blockReason?.trim() || 'Policy violation';
     await target.save();
+    invalidateUserCache(target._id);
 
     await recordAudit({
       req,
@@ -583,6 +820,7 @@ router.post('/users/:id/unblock', hasPermission('userManagement'), async (req, r
     target.isBlocked = false;
     target.blockReason = '';
     await target.save();
+    invalidateUserCache(target._id);
 
     await recordAudit({
       req,

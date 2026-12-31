@@ -75,16 +75,16 @@ export default function AdminDashboardPage() {
         </div>
         <div className="flex flex-wrap gap-2.5">
           <Link
-            href="/admin/approvals"
+            href="/admin/products/new"
             className="px-4 py-2.5 bg-[#111111] dark:bg-[#C6A15B] text-[#D4AF76] dark:text-[#111111] text-[11px] uppercase tracking-[0.18em] font-semibold"
           >
-            Pending Approvals ({stats.pendingProducts})
+            + Add Jewellery
           </Link>
           <Link
-            href="/admin/sellers"
+            href="/admin/approvals"
             className="px-4 py-2.5 border border-[#C6A15B]/55 text-[#C6A15B] text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-[#C6A15B]/10 transition-colors"
           >
-            Seller Requests ({stats.pendingSellers})
+            Pending Approvals ({stats.pendingProducts})
           </Link>
         </div>
       </div>

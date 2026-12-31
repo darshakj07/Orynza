@@ -2,15 +2,10 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { LayoutDashboard, Layers } from 'lucide-react';
+import { LayoutDashboard, Layers, PlusCircle } from 'lucide-react';
 import { DashboardShell, type NavItem } from '@/components/dashboard/DashboardShell';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { useAuth } from '@/components/providers/AppProviders';
-
-const SUBADMIN_NAV: NavItem[] = [
-  { href: '/sub-admin/dashboard', label: 'My Desk', icon: LayoutDashboard },
-  { href: '/sub-admin/assigned-modules', label: 'Assigned Modules', icon: Layers }
-];
 
 export default function SubAdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -26,8 +21,17 @@ export default function SubAdminLayout({ children }: { children: React.ReactNode
     return <PageLoader label="Verifying Sub-Admin Permissions..." fullScreen />;
   }
 
+  const perms = user.permissions || [];
+  const navItems: NavItem[] = [
+    { href: '/sub-admin/dashboard', label: 'My Desk', icon: LayoutDashboard },
+    ...(perms.includes('productManagement')
+      ? [{ href: '/sub-admin/products/new', label: 'Add Jewellery', icon: PlusCircle }]
+      : []),
+    { href: '/sub-admin/assigned-modules', label: 'Assigned Modules', icon: Layers }
+  ];
+
   return (
-    <DashboardShell portalTitle="Orynza Sub-Admin Desk" portalBadge="Sub-Admin" navItems={SUBADMIN_NAV}>
+    <DashboardShell portalTitle="Orynza Sub-Admin Desk" portalBadge="Sub-Admin" navItems={navItems}>
       {children}
     </DashboardShell>
   );

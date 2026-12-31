@@ -108,7 +108,7 @@ router.post('/:orderId/cancel', isLoggedIn, async (req, res) => {
       title: `Order Cancelled (${order.orderNumber})`,
       message: `Buyer cancelled order ${order.orderNumber} for ${order.productDetails?.name || 'jewellery piece'}. Vault stock has been restored.`,
       type: 'order',
-      link: '/seller/orders'
+      link: '/admin/orders'
     });
 
     res.json({ success: true, message: `Order ${order.orderNumber} has been cancelled.`, order });
@@ -150,7 +150,7 @@ router.post('/:orderId/refund-request', isLoggedIn, async (req, res) => {
       title: `Refund Requested (${order.orderNumber})`,
       message: `Buyer requested a return/refund: ${reason.trim()}`,
       type: 'order',
-      link: '/seller/orders'
+      link: '/admin/orders'
     });
 
     res.json({ success: true, message: 'Return/refund request submitted for review.', order });

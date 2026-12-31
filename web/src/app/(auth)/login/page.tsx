@@ -37,7 +37,6 @@ function LoginFormContent() {
       nextUrl || '/jewellery',
       '/cart',
       '/admin/dashboard',
-      '/seller/dashboard',
       '/sub-admin/dashboard'
     ];
     const t = setTimeout(() => {
@@ -69,12 +68,6 @@ function LoginFormContent() {
         router.replace('/admin/dashboard');
       } else if (role === 'subadmin') {
         router.replace('/sub-admin/dashboard');
-      } else if (role === 'seller') {
-        void queryClient.prefetchQuery({
-          queryKey: ['seller-overview'],
-          queryFn: () => apiFetch('/seller/overview')
-        });
-        router.replace('/seller/dashboard');
       } else {
         router.replace(nextUrl || '/jewellery');
       }
@@ -124,7 +117,7 @@ function LoginFormContent() {
             </p>
             <h1 className="font-serif text-3xl sm:text-4xl oz-text font-normal mb-2">Sign In to Orynza</h1>
             <p className="text-xs oz-muted mb-6">
-              Access your buyer vault, jewellery house atelier, or administrative console.
+              Access your client vault or administrative console.
             </p>
 
             {guestCount > 0 && (
@@ -200,12 +193,6 @@ function LoginFormContent() {
                 New to Orynza?{' '}
                 <Link href={registerHref} className="text-[#C6A15B] font-semibold hover:underline">
                   Create a Buyer Account
-                </Link>
-              </p>
-              <p>
-                Are you a certified jeweller?{' '}
-                <Link href="/seller-register" className="oz-text font-semibold underline hover:text-[#C6A15B]">
-                  Register Your Jewellery House
                 </Link>
               </p>
             </div>

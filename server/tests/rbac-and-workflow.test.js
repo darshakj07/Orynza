@@ -88,7 +88,7 @@ describe('Orynza Security, RBAC & Luxury Jewellery Workflow Verification', () =>
       name: 'Ops Admin',
       email: 'ops@orynza.com',
       role: 'admin',
-      permissions: ['dashboardAccess', 'productModeration', 'sellerManagement'],
+      permissions: ['dashboardAccess', 'productManagement', 'productModeration', 'sellerManagement'],
       isBlocked: false
     });
     mockUsers.set(ids.subadmin.toString(), {
@@ -251,18 +251,37 @@ describe('Orynza Security, RBAC & Luxury Jewellery Workflow Verification', () =>
     assert.equal(masked.includes('502000'), false);
   });
 
-  it('11. Verifies Admin API router explicitly rejects POST /products with 403', async () => {
+  it('11. Verifies Admin API POST /products allows Super Admin, permitted Admin, and permitted Sub-Admin, while blocking unpermitted Sub-Admin & Buyer', async () => {
     const adminApiRoutes = require('../routes/api/adminApiRoutes');
     const postProductsLayer = adminApiRoutes.stack.find(
       l => l.route && l.route.path === '/products' && l.route.methods.post
     );
-    assert.ok(postProductsLayer, 'POST /products denial route must exist on adminApiRoutes');
+    assert.ok(postProductsLayer, 'POST /products route must exist on adminApiRoutes');
 
-    const handler = postProductsLayer.route.stack[postProductsLayer.route.stack.length - 1].handle;
-    const res = createMockRes();
-    handler({ user: { role: 'superadmin' } }, res);
-    assert.equal(res.statusCode, 403);
-    assert.match(res.body.message, /prohibited/i);
+    const permMiddleware = postProductsLayer.route.stack[0].handle;
+
+    // Super Admin allowed
+    const superRes = await runMiddleware(permMiddleware, { session: { user: { _id: ids.superadmin.toString() } } }, createMockRes());
+    assert.equal(superRes.calledNext, true);
+
+    // Admin with productManagement allowed
+    const adminRes = await runMiddleware(permMiddleware, { session: { user: { _id: ids.admin.toString() } } }, createMockRes());
+    assert.equal(adminRes.calledNext, true);
+
+    // Sub-Admin without productManagement blocked (403)
+    const subDeny = await runMiddleware(permMiddleware, { session: { user: { _id: ids.subadmin.toString() } } }, createMockRes());
+    assert.equal(subDeny.calledNext, false);
+    assert.equal(subDeny.res.statusCode, 403);
+
+    // Sub-Admin granted productManagement allowed
+    mockUsers.get(ids.subadmin.toString()).permissions.push('productManagement');
+    const subAllow = await runMiddleware(permMiddleware, { session: { user: { _id: ids.subadmin.toString() } } }, createMockRes());
+    assert.equal(subAllow.calledNext, true);
+
+    // Buyer blocked (403)
+    const buyerDeny = await runMiddleware(permMiddleware, { session: { user: { _id: ids.buyer.toString() } } }, createMockRes());
+    assert.equal(buyerDeny.calledNext, false);
+    assert.equal(buyerDeny.res.statusCode, 403);
   });
 
   it('12. Verifies Product schema defaults approvalStatus to Pending', () => {

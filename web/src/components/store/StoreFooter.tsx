@@ -65,12 +65,12 @@ export function StoreFooter() {
 
         <div className="col-span-2 sm:col-span-1">
           <h4 className="text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#C6A15B] font-sans font-semibold mb-3.5 sm:mb-4">
-            Jewellery Houses
+            Maison Orynza
           </h4>
           <ul className="space-y-2.5 text-xs oz-muted">
-            <li><Link href="/seller-register" className="hover:text-[#C6A15B]">Apply as a Verified Seller</Link></li>
-            <li><Link href="/seller/dashboard" className="hover:text-[#C6A15B]">Seller Atelier Portal</Link></li>
-            <li><Link href="/login" className="hover:text-[#C6A15B]">Partner Sign In</Link></li>
+            <li><Link href="/#our-story" className="hover:text-[#C6A15B]">Our Craftsmanship</Link></li>
+            <li><Link href="/login" className="hover:text-[#C6A15B]">Client &amp; Staff Sign In</Link></li>
+            <li><Link href="/register" className="hover:text-[#C6A15B]">Create Account</Link></li>
           </ul>
           <p className="text-[11px] oz-muted mt-4 sm:mt-5">
             Private Concierge: concierge@orynza.com

@@ -7,6 +7,7 @@ import {
   Store,
   CheckSquare,
   Gem,
+  PlusCircle,
   ShoppingBag,
   BarChart3,
   ShieldCheck,
@@ -38,9 +39,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const navItems: NavItem[] = [
     ...(can('dashboardAccess') ? [{ href: '/admin/dashboard', label: 'Platform Overview', icon: LayoutDashboard }] : []),
-    ...(can('sellerManagement') ? [{ href: '/admin/sellers', label: 'Seller Houses', icon: Store }] : []),
+    ...(can('productManagement') ? [{ href: '/admin/products/new', label: 'Add Jewellery', icon: PlusCircle }] : []),
+    ...(can('productModeration') || can('productManagement')
+      ? [{ href: '/admin/products', label: 'All Listings', icon: Gem }]
+      : []),
     ...(can('productModeration') ? [{ href: '/admin/approvals', label: 'Approval Queue', icon: CheckSquare }] : []),
-    ...(can('productModeration') ? [{ href: '/admin/products', label: 'All Listings', icon: Gem }] : []),
+    ...(can('sellerManagement') ? [{ href: '/admin/sellers', label: 'Jewellery Houses', icon: Store }] : []),
     ...(can('orderManagement') || can('refundManagement') || can('payoutManagement')
       ? [{ href: '/admin/orders', label: 'Orders & Payouts', icon: ShoppingBag }]
       : []),

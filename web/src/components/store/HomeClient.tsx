@@ -364,10 +364,10 @@ export function HomeClient({
               </p>
             </div>
             <Link
-              href="/seller-register"
+              href="/jewellery"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#C6A15B] text-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#111111] text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors self-start"
             >
-              Partner With Orynza <ArrowRight className="w-3.5 h-3.5" />
+              Explore Full Vault <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </FadeUp>
 

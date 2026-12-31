@@ -349,7 +349,7 @@ exports.processCartOrder = async (req, res) => {
           title: `New Jewellery Order ${order.orderNumber}`,
           message: `Order received for ${prod.name} (Qty: ${item.quantity}) — ₹${totalPrice.toLocaleString('en-IN')}.`,
           type: 'order',
-          link: '/seller/orders'
+          link: '/admin/orders'
         }).catch(() => {});
 
         return order;

@@ -34,6 +34,21 @@ export default function AdminOrdersPayoutsPage() {
   const refunds = orders.filter(o => o.refund?.status && o.refund.status !== 'None');
   const payouts = payoutsData?.payouts || [];
 
+  const updateOrderStatus = async (orderId: string, status: string) => {
+    try {
+      const res = await apiFetch<{ success: boolean; message: string }>(`/admin/orders/${orderId}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status })
+      });
+      if (res.success) {
+        notify(res.message, 'success');
+        refetchOrders();
+      }
+    } catch (err: unknown) {
+      notify(err instanceof Error ? err.message : 'Status update failed', 'error');
+    }
+  };
+
   const handleRefund = async (orderId: string, decision: string) => {
     try {
       const res = await apiFetch<{ success: boolean; message: string }>(`/admin/orders/${orderId}/refund`, {
@@ -123,7 +138,21 @@ export default function AdminOrdersPayoutsPage() {
                     <span className="block text-[10px] text-[#C6A15B]">Fee: {formatINR(o.commissionAmount)}</span>
                   </td>
                   <td className="p-4 oz-text">
-                    {o.status} · <span className="oz-muted">{o.paymentStatus}</span>
+                    <div className="flex flex-col gap-1.5">
+                      <select
+                        value={o.status}
+                        onChange={e => updateOrderStatus(o._id, e.target.value)}
+                        aria-label={`Order ${o.orderNumber} status`}
+                        className="px-2.5 py-1 oz-input border text-[11px] max-w-[140px]"
+                      >
+                        {['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'].map(st => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="text-[10px] oz-muted">Payment: {o.paymentStatus}</span>
+                    </div>
                   </td>
                 </tr>
               ))}

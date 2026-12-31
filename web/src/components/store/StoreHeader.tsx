@@ -14,7 +14,6 @@ import {
   Search,
   LogOut,
   LayoutDashboard,
-  Store,
   Shield,
   LifeBuoy
 } from 'lucide-react';
@@ -107,26 +106,16 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
       ? { href: '/admin/dashboard', label: 'Admin Console', icon: Shield }
       : user?.role === 'subadmin'
       ? { href: '/sub-admin/dashboard', label: 'Sub-Admin Desk', icon: LayoutDashboard }
-      : user?.role === 'seller'
-      ? { href: '/seller/dashboard', label: 'Seller Atelier', icon: Store }
       : null;
 
   return (
     <header className="sticky top-0 z-40 w-full">
       {/* Luxury Announcement Bar */}
       <div className="bg-[#F3EBDD] dark:bg-[#111111] text-[#24211D] dark:text-[#E8D8B5] border-b oz-border">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-center md:justify-between gap-3">
-          <p className="text-[9.5px] sm:text-[11px] leading-snug tracking-[0.1em] sm:tracking-[0.18em] uppercase text-center md:text-left">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-center gap-3">
+          <p className="text-[9.5px] sm:text-[11px] leading-snug tracking-[0.1em] sm:tracking-[0.18em] uppercase text-center">
             {bannerText}
           </p>
-          {!user && (
-            <Link
-              href="/seller-register"
-              className="hidden md:inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#9C7832] dark:text-[#D4AF76] hover:underline whitespace-nowrap shrink-0"
-            >
-              Sell on Orynza →
-            </Link>
-          )}
         </div>
       </div>
 
@@ -463,12 +452,6 @@ export function StoreHeader({ announcement }: { announcement?: string }) {
                       className="py-3 border border-[#C6A15B] oz-text text-xs uppercase tracking-[0.2em] text-center font-semibold"
                     >
                       Create Buyer Account
-                    </Link>
-                    <Link
-                      href="/seller-register"
-                      className="py-3 border oz-border oz-muted text-xs uppercase tracking-[0.2em] text-center"
-                    >
-                      Sell on Orynza
                     </Link>
                   </div>
                 )}

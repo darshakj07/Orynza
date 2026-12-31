@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Upload, ShieldCheck } from 'lucide-react';
+import { Upload, ShieldCheck, Sparkles, Link as LinkIcon } from 'lucide-react';
 import {
   apiFetch,
   JEWELLERY_METALS,
@@ -19,11 +19,23 @@ import type { Category } from '@/types';
 
 type ProductFormValues = z.infer<typeof productFormSchema>;
 
-export default function SellerAddProductPage() {
+export function AddProductForm({
+  redirectTo = '/admin/products',
+  portalLabel = 'Catalogue Management'
+}: {
+  redirectTo?: string;
+  portalLabel?: string;
+}) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { notify } = useAuth();
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
+  const [imageUrls, setImageUrls] = useState('');
+  const [approvalStatus, setApprovalStatus] = useState<'Approved' | 'Pending'>('Approved');
+  const [isFeatured, setIsFeatured] = useState(false);
+  const [isBestseller, setIsBestseller] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const { data: catData } = useQuery({
     queryKey: ['jewellery-categories'],
@@ -58,10 +70,17 @@ export default function SellerAddProductPage() {
     activeCatName.includes('diamond') ||
     activeCatName.includes('ring') ||
     activeCatName.includes('bridal');
-  const showGemstoneFields = activeCatName.includes('gemstone') || activeCatName.includes('bridal') || activeCatName.includes('necklace');
+  const showGemstoneFields =
+    activeCatName.includes('gemstone') ||
+    activeCatName.includes('bridal') ||
+    activeCatName.includes('necklace');
   const showRingSize = activeCatName.includes('ring');
   const showBangleSize = activeCatName.includes('bangle') || activeCatName.includes('bracelet');
-  const showChainLength = activeCatName.includes('necklace') || activeCatName.includes('pendant') || activeCatName.includes('mangalsutra') || activeCatName.includes('bridal');
+  const showChainLength =
+    activeCatName.includes('necklace') ||
+    activeCatName.includes('pendant') ||
+    activeCatName.includes('mangalsutra') ||
+    activeCatName.includes('bridal');
 
   const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
     const picked = Array.from(e.target.files || []).slice(0, 6);
@@ -70,6 +89,7 @@ export default function SellerAddProductPage() {
   };
 
   const onSubmit = async (values: ProductFormValues) => {
+    setSubmitError('');
     const fd = new FormData();
     fd.append('name', values.name);
     fd.append('category', values.category);
@@ -83,6 +103,10 @@ export default function SellerAddProductPage() {
     fd.append('description', values.description);
     fd.append('shippingDays', String(values.shippingDays));
     fd.append('returnPolicyDays', String(values.returnPolicyDays));
+    fd.append('approvalStatus', approvalStatus);
+    fd.append('isFeatured', String(isFeatured));
+    fd.append('isBestseller', String(isBestseller));
+    if (imageUrls.trim()) fd.append('imageUrls', imageUrls.trim());
 
     const specifications = {
       diamondWeightCarat: values.diamondWeightCarat || 0,
@@ -104,32 +128,45 @@ export default function SellerAddProductPage() {
     files.forEach(f => fd.append('images', f));
 
     try {
-      const res = await apiFetch<{ success: boolean; message: string }>('/products', {
+      const res = await apiFetch<{ success: boolean; message: string }>('/admin/products', {
         method: 'POST',
         body: fd
       });
       if (res.success) {
+        queryClient.invalidateQueries({ queryKey: ['admin-products'] });
+        queryClient.invalidateQueries({ queryKey: ['home-marketplace'] });
+        queryClient.invalidateQueries({ queryKey: ['catalogue'] });
         notify(res.message, 'success');
-        router.push('/seller/products');
+        router.push(redirectTo);
       }
     } catch (err: unknown) {
-      notify(err instanceof Error ? err.message : 'Could not create listing', 'error');
+      const msg = err instanceof Error ? err.message : 'Could not create jewellery product';
+      setSubmitError(msg);
+      notify(msg, 'error');
     }
   };
 
-  const inputCls = 'w-full px-3.5 py-2.5 oz-input border text-xs';
+  const inputCls = 'w-full px-3.5 py-2.5 oz-input border text-sm sm:text-xs';
 
   return (
     <div className="max-w-4xl">
       <div className="mb-6">
-        <p className="text-[11px] uppercase tracking-[0.26em] text-[#C6A15B] font-semibold">Seller-Only Creation Workflow</p>
-        <h2 className="font-serif text-3xl oz-text">Submit New Jewellery Piece</h2>
+        <p className="text-[11px] uppercase tracking-[0.26em] text-[#C6A15B] font-semibold">
+          {portalLabel}
+        </p>
+        <h2 className="font-serif text-3xl oz-text">Add New Jewellery Piece</h2>
         <p className="text-xs oz-muted mt-1">
-          Every submission enters <strong className="oz-text">Pending</strong> moderation review before appearing in the public Orynza catalogue.
+          Publish certified jewellery directly to the Orynza storefront or save it as Pending review.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="oz-card border oz-border p-6 sm:p-8 space-y-7">
+      {submitError && (
+        <div className="mb-5 p-4 border border-rose-500/40 bg-rose-500/10 text-xs text-rose-700 dark:text-rose-300">
+          {submitError}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit(onSubmit)} className="oz-card border oz-border p-5 sm:p-8 space-y-7">
         {/* Basic Details */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
@@ -284,21 +321,68 @@ export default function SellerAddProductPage() {
           </div>
         )}
 
+        {/* Publishing & Merchandising Options */}
+        <div className="pt-5 border-t oz-border">
+          <h3 className="text-xs uppercase tracking-[0.22em] text-[#C6A15B] font-sans font-semibold mb-4 flex items-center gap-2">
+            <Sparkles className="w-4 h-4" /> Publishing &amp; Merchandising
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+            <div>
+              <label className="block text-[11px] oz-muted mb-1 font-medium">Listing Status</label>
+              <select
+                value={approvalStatus}
+                onChange={e => setApprovalStatus(e.target.value as 'Approved' | 'Pending')}
+                className={inputCls}
+              >
+                <option value="Approved">Approved (Publish Immediately)</option>
+                <option value="Pending">Pending (Hold for Review)</option>
+              </select>
+            </div>
+            <label className="flex items-center gap-2.5 text-xs oz-text cursor-pointer sm:pt-5">
+              <input
+                type="checkbox"
+                checked={isFeatured}
+                onChange={e => setIsFeatured(e.target.checked)}
+                className="accent-[#C6A15B]"
+              />
+              Mark as Featured Piece
+            </label>
+            <label className="flex items-center gap-2.5 text-xs oz-text cursor-pointer sm:pt-5">
+              <input
+                type="checkbox"
+                checked={isBestseller}
+                onChange={e => setIsBestseller(e.target.checked)}
+                className="accent-[#C6A15B]"
+              />
+              Highlight as Bestseller
+            </label>
+          </div>
+        </div>
+
         {/* Description & Images */}
         <div className="pt-5 border-t oz-border space-y-4">
           <div>
             <label className="block text-[11px] oz-muted mb-1 font-medium">Editorial Description *</label>
-            <textarea rows={4} {...register('description')} placeholder="Describe karigari craftsmanship, stone setting, finish, and styling..." className={inputCls} />
-            {errors.description && <p className="text-[11px] text-rose-600 dark:text-rose-400 mt-1">{errors.description.message}</p>}
+            <textarea
+              rows={4}
+              {...register('description')}
+              placeholder="Describe karigari craftsmanship, stone setting, finish, and styling..."
+              className={inputCls}
+            />
+            {errors.description && (
+              <p className="text-[11px] text-rose-600 dark:text-rose-400 mt-1">{errors.description.message}</p>
+            )}
           </div>
 
           <div>
             <label className="block text-[11px] oz-muted mb-1.5 font-medium">
-              High-Resolution Jewellery Images (up to 6 — JPG, PNG, WEBP)
+              Upload Jewellery Photographs (up to 6 — JPG, PNG, WEBP)
             </label>
             <label className="flex items-center gap-3 px-4 py-4 oz-input border border-dashed border-[#C6A15B]/60 cursor-pointer text-xs oz-muted">
-              <Upload className="w-4 h-4 text-[#C6A15B]" />
-              <span>{files.length > 0 ? `${files.length} image(s) ready to upload` : 'Click to select jewellery studio photographs'}</span>
+              <Upload className="w-4 h-4 text-[#C6A15B] shrink-0" />
+              <span>
+                {files.length > 0 ? `${files.length} image(s) ready to upload` : 'Click to select jewellery studio photographs'}
+              </span>
               <input type="file" multiple accept="image/*" className="hidden" onChange={handleFiles} />
             </label>
             {previews.length > 0 && (
@@ -309,14 +393,31 @@ export default function SellerAddProductPage() {
               </div>
             )}
           </div>
+
+          <div>
+            <label className="block text-[11px] oz-muted mb-1 font-medium flex items-center gap-1.5">
+              <LinkIcon className="w-3.5 h-3.5 text-[#C6A15B]" /> Or Paste Image URLs (optional, comma-separated)
+            </label>
+            <input
+              type="text"
+              value={imageUrls}
+              onChange={e => setImageUrls(e.target.value)}
+              placeholder="https://res.cloudinary.com/.../ring.jpg, /images/jewellery/ring-solitaire.jpg"
+              className={inputCls}
+            />
+          </div>
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-8 py-4 bg-[#111111] dark:bg-[#C6A15B] hover:bg-[#C6A15B] dark:hover:bg-[#D4AF76] text-[#FAF7F0] dark:text-[#111111] hover:text-[#111111] text-xs font-semibold uppercase tracking-[0.22em] transition-colors disabled:opacity-50"
+          className="w-full sm:w-auto px-8 py-4 bg-[#111111] dark:bg-[#C6A15B] hover:bg-[#C6A15B] dark:hover:bg-[#D4AF76] text-[#FAF7F0] dark:text-[#111111] hover:text-[#111111] text-xs font-semibold uppercase tracking-[0.22em] transition-colors disabled:opacity-50"
         >
-          {isSubmitting ? 'Submitting for Moderation...' : 'Submit Jewellery for Approval'}
+          {isSubmitting
+            ? 'Publishing Jewellery...'
+            : approvalStatus === 'Approved'
+            ? 'Publish Jewellery Piece'
+            : 'Save as Pending Review'}
         </button>
       </form>
     </div>

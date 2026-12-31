@@ -206,12 +206,6 @@ function BuyerRegisterContent() {
                 Sign In
               </Link>
             </p>
-            <p>
-              Looking to sell jewellery?{' '}
-              <Link href="/seller-register" className="oz-text font-semibold underline hover:text-[#C6A15B]">
-                Apply as a Verified Seller House
-              </Link>
-            </p>
           </div>
         </div>
       </div>
